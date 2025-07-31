@@ -61,19 +61,39 @@ namespace MeshNodes
             }
         }
 
+        void Refresh()
+        {
+            try
+            {
+                if (nodeObject_ == null)
+                {
+                    Debug.LogWarning("NodeObject is null, cannot NodeEditorWindow.");
+                    return;
+                }
+                GraphVisualElement = new NodeVisualElement(this, nodeObject_);
+                titleContent = new GUIContent(nodeObject_.name);
+                Repaint();
+            }
+            catch (Exception)
+            {
+                graphVisualElement_ = null;
+                nodeObject_ = null;
+                throw;
+            }
+        }
+
         private void PollSelection(){
             graphVisualElement_?.CheckSelectionChanged();
         }
 
         private void OnEnable()
         {
-            Debug.Log("NodeEditorWindow OnEnable called.");
+            Refresh();
             EditorApplication.update += PollSelection;
         }
 
         private void OnDisable()
         {
-            Debug.Log("NodeEditorWindow OnDisable called.");
             GraphVisualElement = null;
             EditorApplication.update -= PollSelection;
         }

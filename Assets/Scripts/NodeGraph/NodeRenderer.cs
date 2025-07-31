@@ -21,6 +21,7 @@ namespace MeshNodes
         public SerializedNode SerializedNode;
         public List<RenderGraphElement> Children = new List<RenderGraphElement>();
         public RenderGraphElement Parent = null;
+        List<SerializedNode> processedNodes = new List<SerializedNode>();
     }
 
     public class NodeRenderer : MonoBehaviour
@@ -84,7 +85,7 @@ namespace MeshNodes
                 }
             }
 
-            // Debug.Log(rootElement.Children[0].Children.Count + " output nodes found.");
+            // printGraph(rootElement);
 
             // trace connections and build tree
 
@@ -109,27 +110,33 @@ namespace MeshNodes
                 // Debug.Log($"Found edge: {edge.SourceNodeGuid} -> {edge.TargetNodeGuid}");
                 if (edge.SourceNodeGuid == rootElement.SerializedNode.NodeGuid)
                 {
-                    var childElement = new RenderGraphElement { SerializedNode = GetNodeByGuid(edge.TargetNodeGuid, graphData) };
+                    var childElement = new RenderGraphElement { SerializedNode = GetNodeByGuid(edge.TargetNodeGuid, graphData), Parent = rootElement };
                     //TODO: check if it is already a child or not
                     bool skip = false;
-                    foreach (var processedNode in processedNodes)
-                    {
-                        if (StaticNodeData.IsSameNode(processedNode, childElement.SerializedNode))
-                        {
-                            Debug.LogWarning($"WARNING: Loop detected in the graph for node {StaticNodeData.GetNodeAttributes(childElement.SerializedNode.NodeType).name} with guid {childElement.SerializedNode.NodeGuid}. Skipping to prevent infinite loop.");
+                    bool hasParent = childElement.Parent != null && childElement.Parent.SerializedNode != null;
+                    RenderGraphElement currentParent = rootElement;
+                    while (hasParent) {
+                        if (StaticNodeData.IsSameNode(currentParent.SerializedNode, childElement.SerializedNode)) {
+                            Debug.LogWarning($"WARNING: Loop detected in the graph while checking a(n) {StaticNodeData.GetNodeAttributes(childElement.SerializedNode.NodeType).name} node. Skipping edge to prevent infinite loop.");
                             skip = true;
                             break;
                         }
+                        currentParent = currentParent.Parent;
+                        hasParent = currentParent != null && currentParent.SerializedNode != null;
                     }
+                    // foreach (var child in rootElement.Children)
+                    // {
+                    //     if (StaticNodeData.IsSameNode(processedNode, childElement.SerializedNode))
+                    //     {
+                    //         Debug.LogWarning($"WARNING: Loop detected in the graph for node {StaticNodeData.GetNodeAttributes(childElement.SerializedNode.NodeType).name} with guid {childElement.SerializedNode.NodeGuid}. Skipping to prevent infinite loop.");
+                    //         skip = true;
+                    //         break;
+                    //     }
+                    // }
 
                     if (skip) continue;
 
                     rootElement.Children.Add(childElement);
-                    if (rootElement.SerializedNode != null) {
-                        Debug.Log($"{StaticNodeData.GetNodeAttributes(rootElement.SerializedNode.NodeType).name} has child {StaticNodeData.GetNodeAttributes(childElement.SerializedNode.NodeType).name}");
-                    } else {
-                        Debug.Log($"ULTIMATE output has child {StaticNodeData.GetNodeAttributes(childElement.SerializedNode.NodeType).name}");
-                    }
                     UnfoldElement(childElement, graphData);
                 }
             }
@@ -146,6 +153,20 @@ namespace MeshNodes
                 }
             }
             return null;
+        }
+
+        void printGraph(RenderGraphElement element, int depth = 0)
+        {
+            if (element == null) return;
+
+            if (element.SerializedNode != null) {
+                string indent = new string(' ', depth * 2);
+                Debug.Log($"{indent}Node: {element.SerializedNode.NodeGuid} Type: {StaticNodeData.GetNodeAttributes(element.SerializedNode.NodeType).name}");
+            }
+            foreach (var child in element.Children)
+            {
+                printGraph(child, depth + 1);
+            }
         }
     }
 }
