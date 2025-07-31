@@ -67,11 +67,13 @@ namespace MeshNodes
 
         private void OnEnable()
         {
+            Debug.Log("NodeEditorWindow OnEnable called.");
             EditorApplication.update += PollSelection;
         }
 
         private void OnDisable()
         {
+            Debug.Log("NodeEditorWindow OnDisable called.");
             GraphVisualElement = null;
             EditorApplication.update -= PollSelection;
         }

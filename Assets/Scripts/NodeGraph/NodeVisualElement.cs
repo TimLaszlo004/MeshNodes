@@ -189,7 +189,7 @@ namespace MeshNodes
                         NodePosition = nodeView.position
                     };
                     foreach(var snode in nodeObject_.GraphData.SerializedNodes) {
-                        if (IsSameNode(snode, serializedNode)) {
+                        if (StaticNodeData.IsSameNode(snode, serializedNode)) {
                             nodeObject_.GraphData.SerializedNodes.Remove(snode);
                             break;
                         }
@@ -200,7 +200,7 @@ namespace MeshNodes
                 {
                     var serializedEdge = SerializedEdgeFromEdge(edge);
                     foreach (var snode in nodeObject_.GraphData.SerializedEdges) {
-                        if (IsSameEdge(snode, serializedEdge)) {
+                        if (StaticNodeData.IsSameEdge(snode, serializedEdge)) {
                             nodeObject_.GraphData.SerializedEdges.Remove(snode);
                             break;
                         }
@@ -265,20 +265,7 @@ namespace MeshNodes
                 }));
             }
         }
-
-        private bool IsSameNode(SerializedNode nodeA, SerializedNode nodeB)
-        {
-            return nodeA.NodeGuid == nodeB.NodeGuid && nodeA.NodeType == nodeB.NodeType;
-        }
-
-        private bool IsSameEdge(SerializedEdge edgeA, SerializedEdge edgeB)
-        {
-            return edgeA.SourceNodeGuid == edgeB.SourceNodeGuid &&
-                   edgeA.SourceMemberID == edgeB.SourceMemberID &&
-                   edgeA.TargetNodeGuid == edgeB.TargetNodeGuid &&
-                   edgeA.TargetMemberID == edgeB.TargetMemberID;
-        }
-
+    
         private void KeyDown(KeyDownEvent evt)
         {
             if (evt.keyCode == KeyCode.Space && !evt.shiftKey && !evt.altKey && !evt.ctrlKey && !evt.commandKey)

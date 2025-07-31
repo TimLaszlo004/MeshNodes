@@ -13,5 +13,40 @@ MonoBehaviour:
   m_Name: demo
   m_EditorClassIdentifier: 
   nodeGraphData_:
-    serializedNodes_: []
-    serializedEdges_: []
+    serializedNodes_:
+    - NodeType: 1
+      NodeGuid: 8ca2c571-55f7-4548-a048-3d3302472f8f
+      NodePosition: {x: 894, y: 257}
+    - NodeType: 0
+      NodeGuid: 68b4dea1-1c32-4452-a512-8d40170f5477
+      NodePosition: {x: 198, y: 105}
+    - NodeType: 3
+      NodeGuid: ac09a362-a1f0-4481-a73a-0ddccfee52e7
+      NodePosition: {x: 665, y: 156}
+    - NodeType: 3
+      NodeGuid: 5d6323c5-d67e-4170-99c5-dacc3574730b
+      NodePosition: {x: 404, y: 316}
+    - NodeType: 3
+      NodeGuid: 69f534fc-2e4b-4d64-9fe5-d92912430368
+      NodePosition: {x: 381, y: 81}
+    serializedEdges_:
+    - SourceNodeGuid: 8ca2c571-55f7-4548-a048-3d3302472f8f
+      SourceMemberID: 0
+      TargetNodeGuid: ac09a362-a1f0-4481-a73a-0ddccfee52e7
+      TargetMemberID: 0
+    - SourceNodeGuid: ac09a362-a1f0-4481-a73a-0ddccfee52e7
+      SourceMemberID: 0
+      TargetNodeGuid: 69f534fc-2e4b-4d64-9fe5-d92912430368
+      TargetMemberID: 0
+    - SourceNodeGuid: ac09a362-a1f0-4481-a73a-0ddccfee52e7
+      SourceMemberID: 0
+      TargetNodeGuid: 5d6323c5-d67e-4170-99c5-dacc3574730b
+      TargetMemberID: 1
+    - SourceNodeGuid: ac09a362-a1f0-4481-a73a-0ddccfee52e7
+      SourceMemberID: 1
+      TargetNodeGuid: 5d6323c5-d67e-4170-99c5-dacc3574730b
+      TargetMemberID: 2
+    - SourceNodeGuid: 69f534fc-2e4b-4d64-9fe5-d92912430368
+      SourceMemberID: 0
+      TargetNodeGuid: 68b4dea1-1c32-4452-a512-8d40170f5477
+      TargetMemberID: 2

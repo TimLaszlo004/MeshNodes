@@ -20,6 +20,7 @@ namespace MeshNodes
         public List<object> CachedValue = new List<object>();
         public SerializedNode SerializedNode;
         public List<RenderGraphElement> Children = new List<RenderGraphElement>();
+        public RenderGraphElement Parent = null;
     }
 
     public class NodeRenderer : MonoBehaviour
@@ -65,6 +66,7 @@ namespace MeshNodes
                 RunGraph();
             }
         }
+       
 
         void RunGraph(){
             // find output nodes
@@ -76,11 +78,13 @@ namespace MeshNodes
                 if (nd.NodeType == NodeType.OutputNode)
                 {
                     Debug.Log($"Found output node: {nd.NodeGuid}");
-                    var childElement = new RenderGraphElement { SerializedNode = nd };
+                    var childElement = new RenderGraphElement { SerializedNode = nd, Parent = rootElement };
                     rootElement.Children.Add(childElement);
                     UnfoldElement(childElement, nodeData);
                 }
             }
+
+            // Debug.Log(rootElement.Children[0].Children.Count + " output nodes found.");
 
             // trace connections and build tree
 
@@ -91,12 +95,14 @@ namespace MeshNodes
             // run calculate functions on graph
         }
 
+        List<SerializedNode> processedNodes = new List<SerializedNode>();
+
         void UnfoldElement(RenderGraphElement rootElement, NodeData graphData)
         {
             if (rootElement == null || graphData == null)
                 return;
 
-
+            processedNodes.Add(rootElement.SerializedNode);
             // find children and unfold them
             foreach (var edge in graphData.SerializedEdges)
             {
@@ -105,6 +111,19 @@ namespace MeshNodes
                 {
                     var childElement = new RenderGraphElement { SerializedNode = GetNodeByGuid(edge.TargetNodeGuid, graphData) };
                     //TODO: check if it is already a child or not
+                    bool skip = false;
+                    foreach (var processedNode in processedNodes)
+                    {
+                        if (StaticNodeData.IsSameNode(processedNode, childElement.SerializedNode))
+                        {
+                            Debug.LogWarning($"WARNING: Loop detected in the graph for node {StaticNodeData.GetNodeAttributes(childElement.SerializedNode.NodeType).name} with guid {childElement.SerializedNode.NodeGuid}. Skipping to prevent infinite loop.");
+                            skip = true;
+                            break;
+                        }
+                    }
+
+                    if (skip) continue;
+
                     rootElement.Children.Add(childElement);
                     if (rootElement.SerializedNode != null) {
                         Debug.Log($"{StaticNodeData.GetNodeAttributes(rootElement.SerializedNode.NodeType).name} has child {StaticNodeData.GetNodeAttributes(childElement.SerializedNode.NodeType).name}");

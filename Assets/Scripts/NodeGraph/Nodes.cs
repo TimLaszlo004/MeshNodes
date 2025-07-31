@@ -191,6 +191,19 @@ namespace MeshNodes
             return "Select a node to view help message...";
         }
 
+        public static bool IsSameNode(SerializedNode nodeA, SerializedNode nodeB)
+        {
+            return nodeA.NodeGuid == nodeB.NodeGuid && nodeA.NodeType == nodeB.NodeType;
+        }
+
+        public static bool IsSameEdge(SerializedEdge edgeA, SerializedEdge edgeB)
+        {
+            return edgeA.SourceNodeGuid == edgeB.SourceNodeGuid &&
+                   edgeA.SourceMemberID == edgeB.SourceMemberID &&
+                   edgeA.TargetNodeGuid == edgeB.TargetNodeGuid &&
+                   edgeA.TargetMemberID == edgeB.TargetMemberID;
+        }
+
     }
 
 
