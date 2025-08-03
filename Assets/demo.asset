@@ -14,39 +14,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nodeGraphData_:
     serializedNodes_:
-    - NodeType: 1
-      NodeGuid: 8ca2c571-55f7-4548-a048-3d3302472f8f
-      NodePosition: {x: 894, y: 257}
     - NodeType: 0
-      NodeGuid: 68b4dea1-1c32-4452-a512-8d40170f5477
-      NodePosition: {x: 198, y: 105}
-    - NodeType: 3
-      NodeGuid: ac09a362-a1f0-4481-a73a-0ddccfee52e7
-      NodePosition: {x: 665, y: 156}
-    - NodeType: 3
-      NodeGuid: 5d6323c5-d67e-4170-99c5-dacc3574730b
-      NodePosition: {x: 404, y: 316}
-    - NodeType: 3
-      NodeGuid: 69f534fc-2e4b-4d64-9fe5-d92912430368
-      NodePosition: {x: 381, y: 81}
+      NodeGuid: bf5d20ca-5ccb-4322-929a-5b1d6d19931d
+      NodePosition: {x: 391, y: 172}
+    - NodeType: 1
+      NodeGuid: a08c32d3-8a5f-4ccd-818d-5d58b43fe23a
+      NodePosition: {x: 799, y: 209}
     serializedEdges_:
-    - SourceNodeGuid: 8ca2c571-55f7-4548-a048-3d3302472f8f
+    - SourceNodeGuid: a08c32d3-8a5f-4ccd-818d-5d58b43fe23a
       SourceMemberID: 0
-      TargetNodeGuid: ac09a362-a1f0-4481-a73a-0ddccfee52e7
+      TargetNodeGuid: bf5d20ca-5ccb-4322-929a-5b1d6d19931d
       TargetMemberID: 0
-    - SourceNodeGuid: ac09a362-a1f0-4481-a73a-0ddccfee52e7
-      SourceMemberID: 0
-      TargetNodeGuid: 69f534fc-2e4b-4d64-9fe5-d92912430368
-      TargetMemberID: 0
-    - SourceNodeGuid: ac09a362-a1f0-4481-a73a-0ddccfee52e7
-      SourceMemberID: 0
-      TargetNodeGuid: 5d6323c5-d67e-4170-99c5-dacc3574730b
-      TargetMemberID: 1
-    - SourceNodeGuid: ac09a362-a1f0-4481-a73a-0ddccfee52e7
-      SourceMemberID: 1
-      TargetNodeGuid: 5d6323c5-d67e-4170-99c5-dacc3574730b
-      TargetMemberID: 2
-    - SourceNodeGuid: 69f534fc-2e4b-4d64-9fe5-d92912430368
-      SourceMemberID: 0
-      TargetNodeGuid: 68b4dea1-1c32-4452-a512-8d40170f5477
-      TargetMemberID: 2
+    inputPorts_:
+    - Name: uil
+      Type: 1
+    - Name: uiluiiii
+      Type: 2
+    - Name: uiluiluliui
+      Type: 3
+    - Name: uil
+      Type: 4
+    - Name: Float
+      Type: 5
+    - Name: iiii
+      Type: 6
+    - Name: Int
+      Type: 7
+    - Name: Bool
+      Type: 8
+    - Name: uliluilu
+      Type: 9
+    - Name: uiluuiiiiiii
+      Type: 10
+    - Name: luiluiliiiiiiiiiiii
+      Type: 11

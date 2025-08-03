@@ -1,6 +1,7 @@
 // using UnityEngine;
 using System.Collections.Generic;
 using System;
+using UnityEngine;
 
 namespace MeshNodes
 {
@@ -95,7 +96,7 @@ namespace MeshNodes
                     { NodeType.OutputNode, new NodeAttributes { type = "", name = "OutputNode", inputPorts = new List<PortType>(){PortType.Any}, outputPorts = new List<PortType>() } },
                     // PRIMITIVES
                     { NodeType.PlaneNode, new NodeAttributes { type = "Primitive", name = "PlaneNode", helpMessage = "Plane Mesh (4 verts)", inputPorts = new List<PortType>(), outputPorts = new List<PortType>() } },
-                    { NodeType.CubeNode, new NodeAttributes { type = "Primitive", name = "CubeNode", helpMessage = "Cube Mesh (8 verts)", inputPorts = new List<PortType>(){PortType.Mesh,PortType.Mesh,PortType.Mesh}, outputPorts = new List<PortType>(){PortType.Mesh, PortType.Mesh, PortType.Mesh} } },
+                    { NodeType.CubeNode, new NodeAttributes { type = "Primitive", name = "CubeNode", helpMessage = "Cube Mesh (8 verts)", inputPorts = new List<PortType>(){}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = (input) => {Debug.Log("MESHNODE CALC"); return new List<object>(){2.0f};} } },
                     { NodeType.SphereNode, new NodeAttributes { type = "Primitive", name = "SphereNode", inputPorts = new List<PortType>(), outputPorts = new List<PortType>() } },
                     { NodeType.CylinderNode, new NodeAttributes { type = "Primitive", name = "CylinderNode", inputPorts = new List<PortType>(), outputPorts = new List<PortType>() } },
                     { NodeType.CapsuleNode, new NodeAttributes { type = "Primitive", name = "CapsuleNode", inputPorts = new List<PortType>(), outputPorts = new List<PortType>() } },
@@ -202,6 +203,30 @@ namespace MeshNodes
                    edgeA.SourceMemberID == edgeB.SourceMemberID &&
                    edgeA.TargetNodeGuid == edgeB.TargetNodeGuid &&
                    edgeA.TargetMemberID == edgeB.TargetMemberID;
+        }
+
+        public static string[] GetPortNamesArray()
+        {
+            var values = Enum.GetValues(typeof(PortType));
+            var names = new string[values.Length];
+            int i = 0;
+            foreach (PortType type in values)
+            {
+                names[i++] = PortTypeToString(type);
+            }
+            return names;
+        }
+
+        public static PortType StringToPortType(string name)
+        {
+            foreach (PortType type in Enum.GetValues(typeof(PortType)))
+            {
+                if (PortTypeToString(type).Equals(name, StringComparison.OrdinalIgnoreCase))
+                {
+                    return type;
+                }
+            }
+            return PortType.Any;
         }
 
     }

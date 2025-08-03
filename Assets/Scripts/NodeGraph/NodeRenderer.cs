@@ -6,7 +6,7 @@ namespace MeshNodes
     [System.Serializable]
     public enum RenderType
     {
-        MeshObject,
+        OnButtonPressed,
         Awake,
         Start,
         Update,
@@ -20,6 +20,7 @@ namespace MeshNodes
         public List<object> CachedValue = new List<object>();
         public SerializedNode SerializedNode;
         public List<RenderGraphElement> Children = new List<RenderGraphElement>();
+        public List<int> ChildrenPorts = new List<int>();
         public RenderGraphElement Parent = null;
         List<SerializedNode> processedNodes = new List<SerializedNode>();
     }
@@ -27,13 +28,20 @@ namespace MeshNodes
     public class NodeRenderer : MonoBehaviour
     {
         [SerializeField]
-        NodeObject nodeObject;
+        public NodeObject nodeObject;
 
         [SerializeField]
-        List<object> inputVariables = new List<object>();
+        public List<object> inputVariables = new List<object>();
 
         [SerializeField]
         RenderType renderType = RenderType.Awake;
+        public RenderType RenderType
+        {
+            get { return renderType; }
+        }
+
+        private bool isGraphTreeBuilt = false;
+        private RenderGraphElement rootElement = null;
 
         void Awake()
         {
@@ -67,33 +75,81 @@ namespace MeshNodes
                 RunGraph();
             }
         }
+
+        public void OnButtonPressed()
+        {
+            if (renderType == RenderType.OnButtonPressed)
+            {
+                RunGraph();
+            }
+        }
        
 
         void RunGraph(){
-            // find output nodes
+            if (rootElement == null || !isGraphTreeBuilt){
+                BuildGraphTree();
+            }
+
+            // run functions
+            bool isFinished = false;
+            RenderGraphElement currentElement = rootElement;
+            while (!isFinished)
+            {
+                bool childsCompleted = true;
+                bool isUltimate = currentElement.SerializedNode == null;
+                foreach (var child in currentElement.Children)
+                {
+                    if (!isUltimate && child.SerializedNode.NodeType == NodeType.InputNode) {
+                        // set cached to true with inputs
+                    }
+                    if (!child.IsCached)
+                    {
+                        childsCompleted = false;
+                        currentElement = child;
+                        isFinished = false;
+                        break;
+                    }
+                }
+                if (childsCompleted) {
+                    Debug.Log(currentElement.SerializedNode.NodeType);
+                    // fetch data from childs
+                    List<object> input = new List<object>();
+                    for (int i = 0; i < currentElement.Children.Count; i++){
+                        // TODO: does all the ports need to be filled? if not this could fail (or multiple edges in output node?)
+                        Debug.Log($"{i}: {currentElement.Children.Count}  -  {currentElement.ChildrenPorts.Count} {currentElement.Children[i].CachedValue.Count}");
+                        input.Add(currentElement.Children[i].CachedValue[currentElement.ChildrenPorts[i]]);
+                    }
+                    // run graph
+                    if (currentElement.SerializedNode.NodeType == NodeType.OutputNode) {
+                        isFinished = true;
+                        break;
+                    }
+                    List<object> result = StaticNodeData.GetNodeAttributes(currentElement.SerializedNode.NodeType).Calculate(input);
+                    
+                    // cache value
+                    currentElement.CachedValue = result;
+                    currentElement.IsCached = true;
+                    currentElement = currentElement.Parent;
+                }
+
+            }
+
+        }
+
+        void BuildGraphTree(){
             NodeData nodeData = nodeObject.GraphData;
-            RenderGraphElement rootElement = new RenderGraphElement();
+            rootElement = new RenderGraphElement();
             foreach (var nd in nodeData.SerializedNodes)
             {
                 // Debug.Log($"Found node: {nd.NodeGuid} of type {StaticNodeData.GetNodeAttributes(nd.NodeType).name}");
                 if (nd.NodeType == NodeType.OutputNode)
                 {
-                    Debug.Log($"Found output node: {nd.NodeGuid}");
                     var childElement = new RenderGraphElement { SerializedNode = nd, Parent = rootElement };
                     rootElement.Children.Add(childElement);
                     UnfoldElement(childElement, nodeData);
                 }
             }
-
-            // printGraph(rootElement);
-
-            // trace connections and build tree
-
-            // for () {
-
-            // }
-            // gather input variables and pass them to input nodes as output
-            // run calculate functions on graph
+            isGraphTreeBuilt = true;
         }
 
         List<SerializedNode> processedNodes = new List<SerializedNode>();
@@ -111,7 +167,6 @@ namespace MeshNodes
                 if (edge.SourceNodeGuid == rootElement.SerializedNode.NodeGuid)
                 {
                     var childElement = new RenderGraphElement { SerializedNode = GetNodeByGuid(edge.TargetNodeGuid, graphData), Parent = rootElement };
-                    //TODO: check if it is already a child or not
                     bool skip = false;
                     bool hasParent = childElement.Parent != null && childElement.Parent.SerializedNode != null;
                     RenderGraphElement currentParent = rootElement;
@@ -124,19 +179,12 @@ namespace MeshNodes
                         currentParent = currentParent.Parent;
                         hasParent = currentParent != null && currentParent.SerializedNode != null;
                     }
-                    // foreach (var child in rootElement.Children)
-                    // {
-                    //     if (StaticNodeData.IsSameNode(processedNode, childElement.SerializedNode))
-                    //     {
-                    //         Debug.LogWarning($"WARNING: Loop detected in the graph for node {StaticNodeData.GetNodeAttributes(childElement.SerializedNode.NodeType).name} with guid {childElement.SerializedNode.NodeGuid}. Skipping to prevent infinite loop.");
-                    //         skip = true;
-                    //         break;
-                    //     }
-                    // }
+                    
 
                     if (skip) continue;
 
                     rootElement.Children.Add(childElement);
+                    rootElement.ChildrenPorts.Add(edge.TargetMemberID);
                     UnfoldElement(childElement, graphData);
                 }
             }

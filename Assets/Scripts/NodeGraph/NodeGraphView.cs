@@ -33,7 +33,6 @@ namespace MeshNodes
                 var container = port.direction == Direction.Input
                     ? port.node.inputContainer
                     : port.node.outputContainer;
-
                 for (int i = 0; i < container.childCount; i++)
                 {
                     if (container[i] == port)
@@ -49,6 +48,7 @@ namespace MeshNodes
                     ? startPort.node.inputContainer
                     : startPort.node.outputContainer;
 
+
                 for (int i = 0; i < startContainer.childCount; i++)
                 {
                     if (startContainer[i] == startPort)
@@ -61,7 +61,6 @@ namespace MeshNodes
                 var node = port.node as NodeView;
                 var startNode = startPort.node as NodeView;
 
-				// get porttype for startPort
                 PortType t1;
                 if (startPort.direction == Direction.Input)
                 {
@@ -69,7 +68,19 @@ namespace MeshNodes
                 }
                 else
                 {
-                    t1 = StaticNodeData.GetNodeAttributes(startNode.type).outputPorts[startPortIndex];
+                    if (startNode.type == NodeType.InputNode)
+                    {
+                        if (startPortIndex < NodeObject.GraphData.InputPorts.Count && startPortIndex >= 0)
+                            t1 = NodeObject.GraphData.InputPorts[startPortIndex].Type;
+                        else {
+                            Debug.LogWarning($"Start port index {startPortIndex} is out of range");
+                            t1 = PortType.Any; // Fallback to Any if out of range
+                        }
+                    }
+                    else
+                    {
+                        t1 = StaticNodeData.GetNodeAttributes(startNode.type).outputPorts[startPortIndex];
+                    }
                 }
 
 				// get porttype for port
@@ -80,7 +91,22 @@ namespace MeshNodes
                 }
                 else
                 {
-                    t2 = StaticNodeData.GetNodeAttributes(node.type).outputPorts[portIndex];
+                    if (node.type == NodeType.InputNode)
+                    {
+                        if (portIndex < NodeObject.GraphData.InputPorts.Count && portIndex >= 0)
+                        {
+                            t2 = NodeObject.GraphData.InputPorts[portIndex].Type;
+                        }
+                        else
+                        {
+                            Debug.LogWarning($"Port index {portIndex} is out of range");
+                            t2 = PortType.Any; // Fallback to Any if out of range
+                        }
+                    }
+                    else
+                    {
+                        t2 = StaticNodeData.GetNodeAttributes(node.type).outputPorts[portIndex];
+                    }
                 }
 
                 if (t1 == t2 || t2 == PortType.Any || t1 == PortType.Any) {

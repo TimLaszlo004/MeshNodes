@@ -377,7 +377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nodeObject: {fileID: 11400000, guid: e11a0ac233c4ca8458ceb84e1604ba85, type: 2}
-  renderType: 1
+  renderType: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

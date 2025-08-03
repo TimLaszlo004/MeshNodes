@@ -15,6 +15,7 @@ namespace MeshNodes
 
         private NodeVisualElement graphVisualElement_;
         private string selectedGuid_;
+        private bool isPollUpdateRegistered = false;
 
         private NodeVisualElement GraphVisualElement
         {
@@ -67,7 +68,6 @@ namespace MeshNodes
             {
                 if (nodeObject_ == null)
                 {
-                    Debug.LogWarning("NodeObject is null, cannot NodeEditorWindow.");
                     return;
                 }
                 GraphVisualElement = new NodeVisualElement(this, nodeObject_);
@@ -89,13 +89,17 @@ namespace MeshNodes
         private void OnEnable()
         {
             Refresh();
+            if (isPollUpdateRegistered)
+                return;
             EditorApplication.update += PollSelection;
+            isPollUpdateRegistered = true;
         }
 
         private void OnDisable()
         {
             GraphVisualElement = null;
             EditorApplication.update -= PollSelection;
+            isPollUpdateRegistered = false;
         }
 
         private void OnDestroy()

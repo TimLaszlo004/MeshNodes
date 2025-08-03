@@ -14,7 +14,11 @@ namespace MeshNodes
 		
 		[SerializeField]
 		private List<SerializedEdge> serializedEdges_ = new List<SerializedEdge>();
-		
+
+
+		[SerializeField]
+		private List<PortEntry> inputPorts_ = new List<PortEntry>();
+
 		public List<SerializedEdge> SerializedEdges
 		{
 			get { return serializedEdges_; }
@@ -24,6 +28,29 @@ namespace MeshNodes
 		{
 			get { return serializedNodes_; }
 		}
+
+		public List<PortEntry> InputPorts
+		{
+			get { return inputPorts_; }
+			set { inputPorts_ = value; }
+		}
+
+		public void SetInputPortName(int id, string name)
+		{
+			if (id < 0 || id >= inputPorts_.Count)
+			{
+				Debug.LogWarning($"Input port ID {id} is out of range (0-{inputPorts_.Count}). Cannot set name to '{name}'.");
+				return;
+			}
+			inputPorts_[id].Name = name;
+		}
+	}
+
+	[Serializable]
+	public class PortEntry
+	{
+		public string Name;
+		public PortType Type;
 	}
 
 	[Serializable]

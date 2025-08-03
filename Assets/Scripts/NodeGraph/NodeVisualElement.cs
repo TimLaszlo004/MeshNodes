@@ -35,16 +35,37 @@ namespace MeshNodes
             var toolbar = new IMGUIContainer(() =>
             {
                 GUILayout.BeginHorizontal(EditorStyles.toolbar);
-                if (GUILayout.Button("Save Asset", EditorStyles.toolbarButton))
-                {
-                    saveRequested?.Invoke();
-                }
+                // if (GUILayout.Button("Save Asset", EditorStyles.toolbarButton))
+                // {
+                //     saveRequested?.Invoke();
+                // }
 
-                GUILayout.Space(6);
+                // GUILayout.Space(6);
                 if (GUILayout.Button("Show In Project", EditorStyles.toolbarButton))
                 {
                     showInProjectRequested?.Invoke();
                 }
+                GUILayout.Space(6);
+                EditorGUILayout.LabelField("Add new input:", GUILayout.Width(100));
+                string[] options = StaticNodeData.GetPortNamesArray().Skip(1).ToArray();
+                int selectedOption = EditorPrefs.GetInt("NodeVisualElement_SelectedOption", 0);
+                int newSelectedOption = EditorGUILayout.Popup(selectedOption, options, GUILayout.Width(100));
+                if (newSelectedOption != selectedOption)
+                {
+                    EditorPrefs.SetInt("NodeVisualElement_SelectedOption", newSelectedOption);
+                    // Optionally handle option change here
+
+                }
+                GUILayout.Space(6);
+                if (GUILayout.Button("Add", EditorStyles.toolbarButton))
+                {
+                    var portType = StaticNodeData.StringToPortType(options[newSelectedOption]);
+
+                    AddInputPort(portType);
+                    nodeObject_.GraphData.InputPorts.Add(new PortEntry { Name = options[newSelectedOption], Type = portType });
+                    nodeObject_.RegisterCompleteObjectUndo("Add Input Port");
+                }
+
 
                 GUILayout.FlexibleSpace();
                 if (GUILayout.Button("Show Documentation", EditorStyles.toolbarButton))
@@ -279,8 +300,39 @@ namespace MeshNodes
             }
         }
 
+        private bool IsForbiddenNodeType(NodeType nodeType)
+        {
+            if (nodeType == NodeType.InputNode) {
+                foreach (var node in graphView_.nodes) {
+                    if (node is NodeView nodeView) {
+                        if (nodeView.type == NodeType.InputNode)
+                        {
+                            Debug.LogWarning("Input node already exists in the graph.");
+                            return true;
+                        }
+                    }
+                }
+            }
+            if (nodeType == NodeType.OutputNode) {
+                foreach (var node in graphView_.nodes) {
+                    if (node is NodeView nodeView) {
+                        if (nodeView.type == NodeType.OutputNode)
+                        {
+                            Debug.LogWarning("Output node already exists in the graph.");
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
         private void AddNode(SerializedNode serializedNode)
         {
+            if (IsForbiddenNodeType(serializedNode.NodeType))
+            {
+                return;
+            }
             if (!nodeObject_.GraphData.SerializedNodes.Contains(serializedNode)) {
                 nodeObject_.GraphData.SerializedNodes.Add(serializedNode);
             }
@@ -293,6 +345,10 @@ namespace MeshNodes
 
         public void AddNode(NodeType nodeType, NodeAttributes attributes, Vector2 graphMousePosition = default(Vector2))
         {
+            if (IsForbiddenNodeType(nodeType))
+            {
+                return;
+            }
             var serializedNode = new SerializedNode
             {
                 NodeType = nodeType,
@@ -310,22 +366,73 @@ namespace MeshNodes
 
         void AddPorts(NodeView node, NodeAttributes attributes)
         {
-            attributes.inputPorts.ForEach(input =>
-            {
-                Port port = node.InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Single, null);
-                port.portName = StaticNodeData.PortTypeToString(input);
+            bool skipNormalPortAddition = false;
+
+            if (node.type == NodeType.InputNode) {
+                foreach (var inputPort in nodeObject_.GraphData.InputPorts) {
+                    AddInputPort(inputPort.Type, inputPort.Name);
+                }
+                skipNormalPortAddition = true;
+            } else if (node.type == NodeType.OutputNode) {
+                Port port = node.InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Multi, null);
+                port.portName = StaticNodeData.PortTypeToString(PortType.Any);
                 port.AddManipulator(new EdgeConnector<Edge>(edgeConnectorListener_));
                 node.inputContainer.Add(port);
-            });
-            attributes.outputPorts.ForEach(output =>
-            {
-                Port port = node.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, null);
-                port.portName = StaticNodeData.PortTypeToString(output);
-                port.AddManipulator(new EdgeConnector<Edge>(edgeConnectorListener_));
-                node.outputContainer.Add(port);
-            });
+                skipNormalPortAddition = true;
+            }
+
+            if (!skipNormalPortAddition) {
+                attributes.inputPorts.ForEach(input =>
+                {
+                    Port port = node.InstantiatePort(Orientation.Horizontal, Direction.Input, Port.Capacity.Single, null);
+                    port.portName = StaticNodeData.PortTypeToString(input);
+                    port.AddManipulator(new EdgeConnector<Edge>(edgeConnectorListener_));
+                    node.inputContainer.Add(port);
+                });
+                attributes.outputPorts.ForEach(output =>
+                {
+                    Port port = node.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, null);
+                    port.portName = StaticNodeData.PortTypeToString(output);
+                    port.AddManipulator(new EdgeConnector<Edge>(edgeConnectorListener_));
+                    node.outputContainer.Add(port);
+                });
+            }
             node.RefreshPorts();
             node.RefreshExpandedState();
+        }
+
+        private void AddInputPort(PortType portType, string name = "")
+        {
+            // nodeObject_.GraphData.InputPorts.Add(new PortEntry { Name = name, Type = portType });
+            // nodeObject_.RegisterCompleteObjectUndo("Add Input Port");
+
+            foreach (var nodeView in graphView_.nodes.OfType<NodeView>())
+            {
+                if (nodeView.type == NodeType.InputNode)
+                {
+                    Port port = nodeView.InstantiatePort(Orientation.Horizontal, Direction.Output, Port.Capacity.Multi, null);
+                    port.portName = StaticNodeData.PortTypeToString(portType);
+                    port.AddManipulator(new EdgeConnector<Edge>(edgeConnectorListener_));
+
+                    // Create the input field for the port name
+                    int id = nodeView.outputContainer.childCount;
+                    var nameField = new TextField
+                    {
+                        value = name == "" ? port.portName : name,
+                        style = { flexGrow = 1, marginLeft = 4, marginRight = 4 }
+                    };
+                    nameField.RegisterValueChangedCallback(evt =>
+                    {
+                        nodeObject_.GraphData.SetInputPortName(id, evt.newValue);
+                    });
+
+                    nodeView.outputContainer.Add(port);
+                    nodeView.inputContainer.Add(nameField);
+                    nodeView.RefreshPorts();
+                    nodeView.RefreshExpandedState();
+                    break;
+                }
+            }
         }
        
         public void AddEdge(Edge edgeView)
@@ -396,7 +503,6 @@ namespace MeshNodes
             {
                 Debug.LogWarning($"Could not find nodes for edge: {serializedEdge.SourceNodeGuid} -> {serializedEdge.TargetNodeGuid}");
                 return false;
-
             }
 
             if (sourceNodeView.inputContainer.childCount <= serializedEdge.TargetMemberID ||
@@ -404,7 +510,6 @@ namespace MeshNodes
             {
                 Debug.LogWarning($"Invalid port indices for edge: {serializedEdge.SourceNodeGuid} ({sourceNodeView.inputContainer.childCount})-> {serializedEdge.TargetNodeGuid} ({targetNodeView.outputContainer.childCount})");
                 return false;
-
             }
 
             Port sourcePortView = sourceNodeView.inputContainer[serializedEdge.TargetMemberID] as Port;
