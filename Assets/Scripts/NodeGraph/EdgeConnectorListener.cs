@@ -43,14 +43,12 @@ namespace MeshNodes
                 }
             }
 
-            // Debug.Log($"{searchProvider_.activePort} - {searchProvider_.isInputPort}");
-
             SearchWindow.Open(new SearchWindowContext(GUIUtility.GUIToScreenPoint(Event.current.mousePosition)), searchProvider_);
         }
 
         public void OnDrop(GraphView graphView, Edge edge)
         {
-            // Already handled in NodeVisualElement.OnGraphChange AddEdge
+            // Already handled in NodeVisualElement.OnGraphChange AddEdge function
         }
     }
 }

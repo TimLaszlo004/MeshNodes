@@ -47,6 +47,9 @@ namespace MeshNodes
 
         public List<SearchTreeEntry> CreateSearchTree(SearchWindowContext context)
         {
+            if (activePort != PortType.Invalid) {
+                return CreatePartialSearchTree();
+            }
             List<SearchTreeEntry> tree = new List<SearchTreeEntry>();
 
             // Collect groupings from nodeTypes
@@ -87,8 +90,37 @@ namespace MeshNodes
             return tree;
         }
 
+        private List<SearchTreeEntry> CreatePartialSearchTree()
+        {
+            if (activePort == PortType.Invalid) {
+                Debug.LogWarning("No nodes found for invalid port type");
+                return null;
+            }
+
+            List<SearchTreeEntry> tree = new List<SearchTreeEntry>();
+
+            Dictionary<NodeType, NodeAttributes> nodeAttributesDict = StaticNodeData.GetNodeInformations();
+
+
+            // Add groups and their elements to the tree
+            tree.Add(new SearchTreeGroupEntry(new GUIContent("Nodes"), 0));
+            foreach (var nodeInfo in nodeAttributesDict)
+            {
+                if (nodeInfo.Value.type == ""){
+                    continue;
+                }
+                // TODO: check if there is compatible port in the nodetype
+                if (true) {
+                    tree.Add(new SearchTreeEntry(new GUIContent($"{nodeInfo.Value.type} / {StaticNodeData.GetNodeDisplayName(nodeInfo.Value)}")) { level = 1, userData = nodeInfo.Key });
+                }
+            }
+            return tree;
+
+        }
+
         public bool OnSelectEntry(SearchTreeEntry entry, SearchWindowContext context)
         {
+            Debug.Log(entry.userData.ToString());
             var windowMousePosition = editorWindow_.rootVisualElement.ChangeCoordinatesTo(editorWindow_.rootVisualElement.parent, context.screenMousePosition - editorWindow_.position.position);
             var graphMousePosition = graphView_.contentViewContainer.WorldToLocal(windowMousePosition);
 
