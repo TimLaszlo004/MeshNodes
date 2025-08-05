@@ -13,6 +13,16 @@ namespace MeshNodes
         FixedUpdate
     }
 
+    public class PortPair
+    {
+        public int Child = 0;
+        public int Self = 0;
+        public PortPair(int child, int self) {
+            this.Child = child;
+            this.Self = self;
+        }
+    }
+
     public class RenderGraphElement
     {
         public bool Unfolded = false;
@@ -20,7 +30,7 @@ namespace MeshNodes
         public List<object> CachedValue = new List<object>();
         public SerializedNode SerializedNode;
         public List<RenderGraphElement> Children = new List<RenderGraphElement>();
-        public List<int> ChildrenPorts = new List<int>();
+        public List<PortPair> ChildrenPorts = new List<PortPair>();
         public RenderGraphElement Parent = null;
         List<SerializedNode> processedNodes = new List<SerializedNode>();
     }
@@ -100,7 +110,8 @@ namespace MeshNodes
                 foreach (var child in currentElement.Children)
                 {
                     if (!isUltimate && child.SerializedNode.NodeType == NodeType.InputNode) {
-                        // set cached to true with inputs
+                        child.CachedValue = inputVariables;
+                        child.IsCached = true;
                     }
                     if (!child.IsCached)
                     {
@@ -111,13 +122,10 @@ namespace MeshNodes
                     }
                 }
                 if (childsCompleted) {
-                    Debug.Log(currentElement.SerializedNode.NodeType);
                     // fetch data from childs
-                    List<object> input = new List<object>();
+                    List<object> input = new List<object>(new object[StaticNodeData.GetNodeAttributes(currentElement.SerializedNode.NodeType).inputPorts.Count]);
                     for (int i = 0; i < currentElement.Children.Count; i++){
-                        // TODO: does all the ports need to be filled? if not this could fail (or multiple edges in output node?)
-                        Debug.Log($"{i}: {currentElement.Children.Count}  -  {currentElement.ChildrenPorts.Count} {currentElement.Children[i].CachedValue.Count}");
-                        input.Add(currentElement.Children[i].CachedValue[currentElement.ChildrenPorts[i]]);
+                        input[currentElement.ChildrenPorts[i].Self] = (currentElement.Children[i].CachedValue[currentElement.ChildrenPorts[i].Child]);
                     }
                     // run graph
                     if (currentElement.SerializedNode.NodeType == NodeType.OutputNode) {
@@ -163,7 +171,6 @@ namespace MeshNodes
             // find children and unfold them
             foreach (var edge in graphData.SerializedEdges)
             {
-                // Debug.Log($"Found edge: {edge.SourceNodeGuid} -> {edge.TargetNodeGuid}");
                 if (edge.SourceNodeGuid == rootElement.SerializedNode.NodeGuid)
                 {
                     var childElement = new RenderGraphElement { SerializedNode = GetNodeByGuid(edge.TargetNodeGuid, graphData), Parent = rootElement };
@@ -184,7 +191,7 @@ namespace MeshNodes
                     if (skip) continue;
 
                     rootElement.Children.Add(childElement);
-                    rootElement.ChildrenPorts.Add(edge.TargetMemberID);
+                    rootElement.ChildrenPorts.Add(new PortPair(edge.TargetMemberID, edge.SourceMemberID));
                     UnfoldElement(childElement, graphData);
                 }
             }

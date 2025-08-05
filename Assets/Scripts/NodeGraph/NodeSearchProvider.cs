@@ -24,6 +24,11 @@ namespace MeshNodes
         private NodeVisualElement nodeVisualElement_;
         private NodeGraphView graphView_;
         public bool nodeNeedsRepositioning { get; set; }
+        
+        // for outside port drops
+        public PortType activePort = PortType.Invalid;
+        public bool isInputPort = false;
+
         public Vector2 targetPosition { get; private set; }
 
         public void Initialize(NodeEditorWindow editorWindow, 

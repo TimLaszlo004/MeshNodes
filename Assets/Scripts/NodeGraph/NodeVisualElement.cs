@@ -47,7 +47,7 @@ namespace MeshNodes
                 }
                 GUILayout.Space(6);
                 EditorGUILayout.LabelField("Add new input:", GUILayout.Width(100));
-                string[] options = StaticNodeData.GetPortNamesArray().Skip(1).ToArray();
+                string[] options = StaticNodeData.GetPortNamesArray().Skip(1).Take(StaticNodeData.GetPortNamesArray().Length - 2).ToArray();
                 int selectedOption = EditorPrefs.GetInt("NodeVisualElement_SelectedOption", 0);
                 int newSelectedOption = EditorGUILayout.Popup(selectedOption, options, GUILayout.Width(100));
                 if (newSelectedOption != selectedOption)
@@ -97,6 +97,7 @@ namespace MeshNodes
 
             graphView_.nodeCreationRequest = (c) =>
             {
+                searchProvider_.activePort = PortType.Invalid;
                 SearchWindow.Open(new SearchWindowContext(c.screenMousePosition), searchProvider_);
             };
 

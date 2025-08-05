@@ -14,37 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nodeGraphData_:
     serializedNodes_:
-    - NodeType: 0
-      NodeGuid: bf5d20ca-5ccb-4322-929a-5b1d6d19931d
-      NodePosition: {x: 391, y: 172}
     - NodeType: 1
       NodeGuid: a08c32d3-8a5f-4ccd-818d-5d58b43fe23a
       NodePosition: {x: 799, y: 209}
+    - NodeType: 3
+      NodeGuid: 70c6bb43-d533-4042-8146-03007f34141e
+      NodePosition: {x: 386, y: 226}
     serializedEdges_:
     - SourceNodeGuid: a08c32d3-8a5f-4ccd-818d-5d58b43fe23a
       SourceMemberID: 0
-      TargetNodeGuid: bf5d20ca-5ccb-4322-929a-5b1d6d19931d
+      TargetNodeGuid: 70c6bb43-d533-4042-8146-03007f34141e
       TargetMemberID: 0
-    inputPorts_:
-    - Name: uil
-      Type: 1
-    - Name: uiluiiii
-      Type: 2
-    - Name: uiluiluliui
-      Type: 3
-    - Name: uil
-      Type: 4
-    - Name: Float
-      Type: 5
-    - Name: iiii
-      Type: 6
-    - Name: Int
-      Type: 7
-    - Name: Bool
-      Type: 8
-    - Name: uliluilu
-      Type: 9
-    - Name: uiluuiiiiiii
-      Type: 10
-    - Name: luiluiliiiiiiiiiiii
-      Type: 11
+    inputPorts_: []
