@@ -17,7 +17,7 @@ namespace MeshNodes
 
         public void OnDropOutsidePort(Edge edge, Vector2 position)
         {
-            searchProvider_.activePort = PortType.Invalid;
+            searchProvider_.activePort = null;
 
             var outputPort = edge.output;
             var originNode = outputPort?.node as NodeView;
@@ -26,7 +26,7 @@ namespace MeshNodes
                 var container = outputPort.parent;
                 if (container != null)
                 {
-                    searchProvider_.activePort = StaticNodeData.GetNodeAttributes(originNode.type).outputPorts[container.IndexOf(outputPort)];
+                    searchProvider_.activePort = outputPort;
                     searchProvider_.isInputPort = false;
                 }
             } else {
@@ -37,7 +37,7 @@ namespace MeshNodes
                     var container = inputPort.parent;
                     if (container != null)
                     {
-                        searchProvider_.activePort = StaticNodeData.GetNodeAttributes(inputNode.type).inputPorts[container.IndexOf(inputPort)];
+                        searchProvider_.activePort = inputPort;
                         searchProvider_.isInputPort = true;
                     }
                 }

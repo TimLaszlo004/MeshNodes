@@ -97,7 +97,7 @@ namespace MeshNodes
 
             graphView_.nodeCreationRequest = (c) =>
             {
-                searchProvider_.activePort = PortType.Invalid;
+                searchProvider_.activePort = null;
                 SearchWindow.Open(new SearchWindowContext(c.screenMousePosition), searchProvider_);
             };
 
@@ -344,11 +344,11 @@ namespace MeshNodes
             AddPorts(nodeView, StaticNodeData.GetNodeAttributes(serializedNode.NodeType));
         }
 
-        public void AddNode(NodeType nodeType, NodeAttributes attributes, Vector2 graphMousePosition = default(Vector2))
+        public NodeView AddNode(NodeType nodeType, NodeAttributes attributes, Vector2 graphMousePosition = default(Vector2))
         {
             if (IsForbiddenNodeType(nodeType))
             {
-                return;
+                return null;
             }
             var serializedNode = new SerializedNode
             {
@@ -363,6 +363,7 @@ namespace MeshNodes
             graphView_.AddElement(nodeView);
             nodeView.SetPosition(new Rect(serializedNode.NodePosition, new Vector2(200, 150)));
             AddPorts(nodeView, attributes);
+            return nodeView;
         }
 
         void AddPorts(NodeView node, NodeAttributes attributes)
@@ -526,6 +527,10 @@ namespace MeshNodes
             graphView_.AddElement(edgeView);
 
             return true;
+        }
+
+        public void AddSerializedEdge(SerializedEdge edge) {
+            nodeObject_.GraphData.SerializedEdges.Add(edge);
         }
     }
 }

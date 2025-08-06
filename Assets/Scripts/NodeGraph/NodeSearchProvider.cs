@@ -26,7 +26,7 @@ namespace MeshNodes
         public bool nodeNeedsRepositioning { get; set; }
         
         // for outside port drops
-        public PortType activePort = PortType.Invalid;
+        public Port activePort = null;
         public bool isInputPort = false;
 
         public Vector2 targetPosition { get; private set; }
@@ -47,7 +47,7 @@ namespace MeshNodes
 
         public List<SearchTreeEntry> CreateSearchTree(SearchWindowContext context)
         {
-            if (activePort != PortType.Invalid) {
+            if (activePort != null) {
                 return CreatePartialSearchTree();
             }
             List<SearchTreeEntry> tree = new List<SearchTreeEntry>();
@@ -92,7 +92,7 @@ namespace MeshNodes
 
         private List<SearchTreeEntry> CreatePartialSearchTree()
         {
-            if (activePort == PortType.Invalid) {
+            if (activePort == null) {
                 Debug.LogWarning("No nodes found for invalid port type");
                 return null;
             }
@@ -110,7 +110,14 @@ namespace MeshNodes
                     continue;
                 }
                 // TODO: check if there is compatible port in the nodetype
-                if (true) {
+                bool containsCompatiblePort = false;
+                PortType activePortType = GetPortType(activePort);
+                if (isInputPort) {
+                    containsCompatiblePort = nodeInfo.Value.outputPorts.Contains(activePortType);
+                } else {
+                    containsCompatiblePort = nodeInfo.Value.inputPorts.Contains(activePortType);
+                }
+                if (containsCompatiblePort) {
                     tree.Add(new SearchTreeEntry(new GUIContent($"{nodeInfo.Value.type} / {StaticNodeData.GetNodeDisplayName(nodeInfo.Value)}")) { level = 1, userData = nodeInfo.Key });
                 }
             }
@@ -120,7 +127,6 @@ namespace MeshNodes
 
         public bool OnSelectEntry(SearchTreeEntry entry, SearchWindowContext context)
         {
-            Debug.Log(entry.userData.ToString());
             var windowMousePosition = editorWindow_.rootVisualElement.ChangeCoordinatesTo(editorWindow_.rootVisualElement.parent, context.screenMousePosition - editorWindow_.position.position);
             var graphMousePosition = graphView_.contentViewContainer.WorldToLocal(windowMousePosition);
 
@@ -132,11 +138,66 @@ namespace MeshNodes
                 string item = attributes.name;
                 if (entry.userData.ToString() == kvp.Value.name || entry.userData.ToString() == kvp.Value.name + "Node")
                 {
-                    nodeVisualElement_.AddNode(kvp.Key, kvp.Value, graphMousePosition);
+                    NodeView newNode = nodeVisualElement_.AddNode(kvp.Key, kvp.Value, graphMousePosition);
+                    if (activePort != null ){
+                        NodeView node = activePort.node as NodeView;
+                        if (isInputPort) {
+                             SerializedEdge edge = new SerializedEdge(){
+                                SourceNodeGuid = node.guid,
+                                SourceMemberID = GetPortIndex(activePort),
+                                TargetNodeGuid = newNode.guid,
+                                TargetMemberID = kvp.Value.inputPorts.IndexOf(GetPortType(activePort))
+                            };
+                            nodeVisualElement_.AddSerializedEdge(edge);
+                            nodeVisualElement_.AddEdge(edge);
+                        } else {
+                            SerializedEdge edge = new SerializedEdge(){
+                                SourceNodeGuid = newNode.guid,
+                                SourceMemberID = kvp.Value.inputPorts.IndexOf(GetPortType(activePort)),
+                                TargetNodeGuid = node.guid,
+                                TargetMemberID = GetPortIndex(activePort)
+                            };
+                            nodeVisualElement_.AddSerializedEdge(edge);
+                            nodeVisualElement_.AddEdge(edge);
+                        }
+                    }
                     return true;
                 }
             }
             return false;
+        }
+
+        PortType GetPortType(Port port){
+            NodeView nodeview = port.node as NodeView;
+            int portindex = -1;
+            for (int i = 0; i < nodeview.inputContainer.childCount; i++) {
+                if (port == nodeview.inputContainer[i]) {
+                    portindex = i;
+                    return StaticNodeData.GetNodeAttributes(nodeview.type).inputPorts[i];
+                }
+            }
+            for (int i = 0; i < nodeview.outputContainer.childCount; i++) {
+                if (port == nodeview.outputContainer[i]) {
+                    portindex = i;
+                    return StaticNodeData.GetNodeAttributes(nodeview.type).outputPorts[i];
+                }
+            }
+            return PortType.Invalid;
+        }
+
+        int GetPortIndex(Port port){
+            NodeView nodeview = port.node as NodeView;
+            for (int i = 0; i < nodeview.inputContainer.childCount; i++) {
+                if (port == nodeview.inputContainer[i]) {
+                    return i;
+                }
+            }
+            for (int i = 0; i < nodeview.outputContainer.childCount; i++) {
+                if (port == nodeview.outputContainer[i]) {
+                    return i;
+                }
+            }
+            return -1;
         }
     }
 }
