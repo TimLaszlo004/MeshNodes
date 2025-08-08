@@ -16,13 +16,40 @@ MonoBehaviour:
     serializedNodes_:
     - NodeType: 1
       NodeGuid: a08c32d3-8a5f-4ccd-818d-5d58b43fe23a
-      NodePosition: {x: 799, y: 209}
-    - NodeType: 3
-      NodeGuid: 70c6bb43-d533-4042-8146-03007f34141e
-      NodePosition: {x: 386, y: 226}
+      NodePosition: {x: 1429, y: 190}
+    - NodeType: 18
+      NodeGuid: a0167ead-4602-458c-b309-9c118ae21a5e
+      NodePosition: {x: 736, y: -75}
+    - NodeType: 19
+      NodeGuid: 8ba42cef-735a-4abb-ab94-3dd2c06f3d65
+      NodePosition: {x: 1086, y: -14}
+    - NodeType: 16
+      NodeGuid: b6261cb4-b477-49d2-80a0-f38050a931f9
+      NodePosition: {x: 892, y: 2}
+    - NodeType: 0
+      NodeGuid: 0048bef8-367d-49e2-bd51-0ddf7bd5f260
+      NodePosition: {x: 464, y: 41}
     serializedEdges_:
+    - SourceNodeGuid: b6261cb4-b477-49d2-80a0-f38050a931f9
+      SourceMemberID: 0
+      TargetNodeGuid: a0167ead-4602-458c-b309-9c118ae21a5e
+      TargetMemberID: 0
+    - SourceNodeGuid: 8ba42cef-735a-4abb-ab94-3dd2c06f3d65
+      SourceMemberID: 0
+      TargetNodeGuid: a0167ead-4602-458c-b309-9c118ae21a5e
+      TargetMemberID: 0
+    - SourceNodeGuid: 8ba42cef-735a-4abb-ab94-3dd2c06f3d65
+      SourceMemberID: 1
+      TargetNodeGuid: b6261cb4-b477-49d2-80a0-f38050a931f9
+      TargetMemberID: 0
+    - SourceNodeGuid: 8ba42cef-735a-4abb-ab94-3dd2c06f3d65
+      SourceMemberID: 2
+      TargetNodeGuid: 0048bef8-367d-49e2-bd51-0ddf7bd5f260
+      TargetMemberID: 0
     - SourceNodeGuid: a08c32d3-8a5f-4ccd-818d-5d58b43fe23a
       SourceMemberID: 0
-      TargetNodeGuid: 70c6bb43-d533-4042-8146-03007f34141e
+      TargetNodeGuid: 8ba42cef-735a-4abb-ab94-3dd2c06f3d65
       TargetMemberID: 0
-    inputPorts_: []
+    inputPorts_:
+    - Name: ExtrudeValue
+      Type: 6

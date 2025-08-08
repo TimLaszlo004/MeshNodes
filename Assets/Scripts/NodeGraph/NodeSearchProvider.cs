@@ -146,7 +146,7 @@ namespace MeshNodes
                                 SourceNodeGuid = node.guid,
                                 SourceMemberID = GetPortIndex(activePort),
                                 TargetNodeGuid = newNode.guid,
-                                TargetMemberID = kvp.Value.inputPorts.IndexOf(GetPortType(activePort))
+                                TargetMemberID = kvp.Value.outputPorts.IndexOf(GetPortType(activePort))
                             };
                             nodeVisualElement_.AddSerializedEdge(edge);
                             nodeVisualElement_.AddEdge(edge);
@@ -179,6 +179,9 @@ namespace MeshNodes
             for (int i = 0; i < nodeview.outputContainer.childCount; i++) {
                 if (port == nodeview.outputContainer[i]) {
                     portindex = i;
+                    if (nodeview.type == NodeType.InputNode) {
+                        return nodeVisualElement_.GetInputPortTypes()[i];
+                    }
                     return StaticNodeData.GetNodeAttributes(nodeview.type).outputPorts[i];
                 }
             }

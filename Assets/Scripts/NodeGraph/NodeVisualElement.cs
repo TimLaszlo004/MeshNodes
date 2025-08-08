@@ -466,9 +466,9 @@ namespace MeshNodes
             SerializedEdge serializedEdge = new SerializedEdge
             {
                 SourceNodeGuid = targetNode.guid,
-                SourceMemberID = sourcePortId,
+                SourceMemberID = targetPortId,
                 TargetNodeGuid = sourceNode.guid,
-                TargetMemberID = targetPortId
+                TargetMemberID = sourcePortId
             };
             return serializedEdge;
         }
@@ -504,18 +504,19 @@ namespace MeshNodes
             if (foundNodes != 2)
             {
                 Debug.LogWarning($"Could not find nodes for edge: {serializedEdge.SourceNodeGuid} -> {serializedEdge.TargetNodeGuid}");
+                // TODO: delete invalid node and edge
                 return false;
             }
 
-            if (sourceNodeView.inputContainer.childCount <= serializedEdge.TargetMemberID ||
-                targetNodeView.outputContainer.childCount <= serializedEdge.SourceMemberID)
+            if (sourceNodeView.inputContainer.childCount <= serializedEdge.SourceMemberID ||
+                targetNodeView.outputContainer.childCount <= serializedEdge.TargetMemberID)
             {
-                Debug.LogWarning($"Invalid port indices for edge: {serializedEdge.SourceNodeGuid} ({sourceNodeView.inputContainer.childCount})-> {serializedEdge.TargetNodeGuid} ({targetNodeView.outputContainer.childCount})");
+                Debug.LogWarning($"Invalid port indices for edge: {serializedEdge.SourceNodeGuid} ({sourceNodeView.inputContainer.childCount}) (<?{serializedEdge.TargetMemberID})-> {serializedEdge.TargetNodeGuid} ({targetNodeView.outputContainer.childCount}) (<?{serializedEdge.SourceMemberID})");
                 return false;
             }
 
-            Port sourcePortView = sourceNodeView.inputContainer[serializedEdge.TargetMemberID] as Port;
-            Port targetPortView = targetNodeView.outputContainer[serializedEdge.SourceMemberID] as Port;
+            Port sourcePortView = sourceNodeView.inputContainer[serializedEdge.SourceMemberID] as Port;
+            Port targetPortView = targetNodeView.outputContainer[serializedEdge.TargetMemberID] as Port;
 
             var edgeView = new Edge
             {
@@ -531,6 +532,10 @@ namespace MeshNodes
 
         public void AddSerializedEdge(SerializedEdge edge) {
             nodeObject_.GraphData.SerializedEdges.Add(edge);
+        }
+
+        public List<PortType> GetInputPortTypes() {
+            return nodeObject_.GraphData.InputPorts.Select(p => p.Type).ToList();
         }
     }
 }
