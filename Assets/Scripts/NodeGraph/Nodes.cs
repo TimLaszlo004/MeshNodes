@@ -94,54 +94,54 @@ namespace MeshNodes
             {
                 nodeTypeInformation_ = new Dictionary<NodeType, NodeAttributes>
                 {
-                    { NodeType.InputNode, new NodeAttributes { type = "", name = "InputNode", helpMessage = "Input variables: add input ports with the toolbar button and set them in the Inspector", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){} } },
-                    { NodeType.OutputNode, new NodeAttributes { type = "", name = "OutputNode", helpMessage = "Connect nodes to evaluate them and their children", inputPorts = new List<PortType>(){PortType.Any}, outputPorts = new List<PortType>() } },
+                    { NodeType.InputNode, new NodeAttributes { type = "", name = "InputNode", helpMessage = "Input variables: add input ports with the toolbar button and set them in the Inspector", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){}, Calculate = defaultCalc } },
+                    { NodeType.OutputNode, new NodeAttributes { type = "", name = "OutputNode", helpMessage = "Connect nodes to evaluate them and their children", inputPorts = new List<PortType>(){PortType.Any}, outputPorts = new List<PortType>(), Calculate = defaultCalc } },
                     // PRIMITIVES
-                    { NodeType.PlaneNode, new NodeAttributes { type = "Primitive", name = "PlaneNode", helpMessage = "Plane Mesh", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = defaultCalc} },
-                    { NodeType.CubeNode, new NodeAttributes { type = "Primitive", name = "CubeNode", helpMessage = "Cube Mesh", inputPorts = new List<PortType>(){}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = defaultCalc} },
-                    { NodeType.SphereNode, new NodeAttributes { type = "Primitive", name = "SphereNode", helpMessage = "Sphere Mesh", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = defaultCalc }},
-                    { NodeType.CylinderNode, new NodeAttributes { type = "Primitive", name = "CylinderNode", helpMessage = "Cylinder Mesh", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = defaultCalc }},
-                    { NodeType.CapsuleNode, new NodeAttributes { type = "Primitive", name = "CapsuleNode", helpMessage = "Capsule Mesh", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = defaultCalc }},
-                    { NodeType.TorusNode, new NodeAttributes { type = "Primitive", name = "TorusNode", helpMessage = "Torus Mesh", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = defaultCalc }},
-                    { NodeType.TextureNode, new NodeAttributes { type = "Primitive", name = "TextureNode", helpMessage = "Texture Map", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Texture}, Calculate = defaultCalc } },
-                    { NodeType.WhiteNoiseNode, new NodeAttributes { type = "Primitive", name = "WhiteNoiseNode", helpMessage = "White Noise Texture", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Texture}, Calculate = defaultCalc} },
-                    { NodeType.ConstantNode, new NodeAttributes { type = "Primitive", name = "ConstantNode", helpMessage = "Integer variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Int}, Calculate = defaultCalc } },
-                    { NodeType.Vector2Node, new NodeAttributes { type = "Primitive", name = "Vector2Node", helpMessage = "Vector2 (float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Vector2}, Calculate = defaultCalc } },
-                    { NodeType.Vector3Node, new NodeAttributes { type = "Primitive", name = "Vector3Node", helpMessage = "Vector3 (float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Vector3}, Calculate = defaultCalc } },
-                    { NodeType.Vector4Node, new NodeAttributes { type = "Primitive", name = "Vector4Node", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Vector4}, Calculate = defaultCalc } },
+                    { NodeType.PlaneNode, new NodeAttributes { type = "Primitive", name = "PlaneNode", helpMessage = "Plane Mesh", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = PlaneCalc} },
+                    { NodeType.CubeNode, new NodeAttributes { type = "Primitive", name = "CubeNode", helpMessage = "Cube Mesh", inputPorts = new List<PortType>(){}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = CubeCalc} },
+                    { NodeType.SphereNode, new NodeAttributes { type = "Primitive", name = "SphereNode", helpMessage = "Sphere Mesh", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = SphereCalc }},
+                    { NodeType.CylinderNode, new NodeAttributes { type = "Primitive", name = "CylinderNode", helpMessage = "Cylinder Mesh", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = CylinderCalc }},
+                    { NodeType.CapsuleNode, new NodeAttributes { type = "Primitive", name = "CapsuleNode", helpMessage = "Capsule Mesh", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = CapsuleCalc }},
+                    { NodeType.TorusNode, new NodeAttributes { type = "Primitive", name = "TorusNode", helpMessage = "Torus Mesh", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = TorusCalc }},
+                    { NodeType.TextureNode, new NodeAttributes { type = "Primitive", name = "TextureNode", helpMessage = "Texture Map", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Texture}, Calculate = TextureCalc } },
+                    { NodeType.WhiteNoiseNode, new NodeAttributes { type = "Primitive", name = "WhiteNoiseNode", helpMessage = "White Noise Texture", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Texture}, Calculate = WhiteNoiseCalc} },
+                    { NodeType.ConstantNode, new NodeAttributes { type = "Primitive", name = "ConstantNode", helpMessage = "Integer variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Int}, Calculate = ConstantCalc } },
+                    { NodeType.Vector2Node, new NodeAttributes { type = "Primitive", name = "Vector2Node", helpMessage = "Vector2 (float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Vector2}, Calculate = Vector2Calc } },
+                    { NodeType.Vector3Node, new NodeAttributes { type = "Primitive", name = "Vector3Node", helpMessage = "Vector3 (float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Vector3}, Calculate = Vector3Calc } },
+                    { NodeType.Vector4Node, new NodeAttributes { type = "Primitive", name = "Vector4Node", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(){PortType.Vector4}, Calculate = Vector4Calc } },
                     // CONVERTERS
-                    { NodeType.TransformToGameObjectNode, new NodeAttributes { type = "Converter", name = "TransformToGameObjectNode", helpMessage = "Get GameObject of Transform", inputPorts = new List<PortType>(){PortType.Transform}, outputPorts = new List<PortType>(){PortType.GameObject}, Calculate = defaultCalc} },
-                    { NodeType.GameObjectToTransformNode, new NodeAttributes { type = "Converter", name = "GameObjectToTransformNode", helpMessage = "Get Transform of GameObject", inputPorts = new List<PortType>(){PortType.GameObject}, outputPorts = new List<PortType>(){PortType.Transform}, Calculate = defaultCalc} },
-                    { NodeType.MeshToSubMeshNode, new NodeAttributes { type = "Converter", name = "MeshToSubMeshNode", helpMessage = "Convert Mesh to Submesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.SubMesh}, Calculate = defaultCalc} },
-                    { NodeType.SubMeshToMeshNode, new NodeAttributes { type = "Converter", name = "SubMeshToMeshNode", helpMessage = "Convert Submesh to Mesh", inputPorts = new List<PortType>(){PortType.SubMesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = defaultCalc} },
+                    { NodeType.TransformToGameObjectNode, new NodeAttributes { type = "Converter", name = "TransformToGameObjectNode", helpMessage = "Get GameObject of Transform", inputPorts = new List<PortType>(){PortType.Transform}, outputPorts = new List<PortType>(){PortType.GameObject}, Calculate = TransformToGameObjectCalc} },
+                    { NodeType.GameObjectToTransformNode, new NodeAttributes { type = "Converter", name = "GameObjectToTransformNode", helpMessage = "Get Transform of GameObject", inputPorts = new List<PortType>(){PortType.GameObject}, outputPorts = new List<PortType>(){PortType.Transform}, Calculate = GameObjectToTransformCalc} },
+                    { NodeType.MeshToSubMeshNode, new NodeAttributes { type = "Converter", name = "MeshToSubMeshNode", helpMessage = "Convert Mesh to Submesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.SubMesh}, Calculate = MeshToSubMeshCalc} },
+                    { NodeType.SubMeshToMeshNode, new NodeAttributes { type = "Converter", name = "SubMeshToMeshNode", helpMessage = "Convert Submesh to Mesh", inputPorts = new List<PortType>(){PortType.SubMesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = SubMeshToMeshCalc} },
                     // MODIFIERS
-                    { NodeType.SubdivideNode, new NodeAttributes { type = "Modifier", name = "SubdivideNode", helpMessage = "Subdivide the mesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = defaultCalc } },
-                    { NodeType.ExtrudeNode, new NodeAttributes { type = "Modifier", name = "ExtrudeNode", helpMessage = "Extrude faces (selected by SubMesh) of mesh (Mesh) by fixed units (Float)", inputPorts = new List<PortType>(){PortType.Mesh, PortType.SubMesh, PortType.Float}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = defaultCalc } },
-                    { NodeType.BevelNode, new NodeAttributes { type = "Modifier", name = "BevelNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.SmoothNode, new NodeAttributes { type = "Modifier", name = "SmoothNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.MergeNode, new NodeAttributes { type = "Modifier", name = "MergeNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.MergeVertsByDistanceNode, new NodeAttributes { type = "Modifier", name = "MergeVertsByDistanceNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.SubtractMeshNode, new NodeAttributes { type = "Modifier", name = "SubtractMeshNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.UnionMeshNode, new NodeAttributes { type = "Modifier", name = "UnionMeshNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.IntersectMeshNode, new NodeAttributes { type = "Modifier", name = "IntersectMeshNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.InflateToMeshNode, new NodeAttributes { type = "Modifier", name = "InflateToMeshNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.UVfromViewNode, new NodeAttributes { type = "Modifier", name = "UVfromViewNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.UVScaleNode, new NodeAttributes { type = "Modifier", name = "UVScaleNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.UVOffsetNode, new NodeAttributes { type = "Modifier", name = "UVOffsetNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.UVRotateNode, new NodeAttributes { type = "Modifier", name = "UVRotateNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.UVFlipNode, new NodeAttributes { type = "Modifier", name = "UVFlipNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.InstantiateNode, new NodeAttributes { type = "Modifier", name = "InstantiateNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.MeshToPointsInstantiateNode, new NodeAttributes { type = "Modifier", name = "MeshToPointsInstantiateNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.RaycastHitPositionNode, new NodeAttributes { type = "Modifier", name = "RaycastHitPositionNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
+                    { NodeType.SubdivideNode, new NodeAttributes { type = "Modifier", name = "SubdivideNode", helpMessage = "Subdivide the mesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = SubdivideCalc } },
+                    { NodeType.ExtrudeNode, new NodeAttributes { type = "Modifier", name = "ExtrudeNode", helpMessage = "Extrude faces (selected by SubMesh) of mesh (Mesh) by fixed units (Float)", inputPorts = new List<PortType>(){PortType.Mesh, PortType.SubMesh, PortType.Float}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = ExtrudeCalc } },
+                    { NodeType.BevelNode, new NodeAttributes { type = "Modifier", name = "BevelNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = BevelCalc } },
+                    { NodeType.SmoothNode, new NodeAttributes { type = "Modifier", name = "SmoothNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = SmoothCalc } },
+                    { NodeType.MergeNode, new NodeAttributes { type = "Modifier", name = "MergeNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MergeCalc } },
+                    { NodeType.MergeVertsByDistanceNode, new NodeAttributes { type = "Modifier", name = "MergeVertsByDistanceNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MergeVertsByDistanceCalc } },
+                    { NodeType.SubtractMeshNode, new NodeAttributes { type = "Modifier", name = "SubtractMeshNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = SubtractMeshCalc } },
+                    { NodeType.UnionMeshNode, new NodeAttributes { type = "Modifier", name = "UnionMeshNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = UnionMeshCalc } },
+                    { NodeType.IntersectMeshNode, new NodeAttributes { type = "Modifier", name = "IntersectMeshNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = IntersectMeshCalc } },
+                    { NodeType.InflateToMeshNode, new NodeAttributes { type = "Modifier", name = "InflateToMeshNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = InflateToMeshCalc } },
+                    { NodeType.UVfromViewNode, new NodeAttributes { type = "Modifier", name = "UVfromViewNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = UVfromViewCalc } },
+                    { NodeType.UVScaleNode, new NodeAttributes { type = "Modifier", name = "UVScaleNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = UVScaleCalc } },
+                    { NodeType.UVOffsetNode, new NodeAttributes { type = "Modifier", name = "UVOffsetNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = UVOffsetCalc } },
+                    { NodeType.UVRotateNode, new NodeAttributes { type = "Modifier", name = "UVRotateNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = UVRotateCalc } },
+                    { NodeType.UVFlipNode, new NodeAttributes { type = "Modifier", name = "UVFlipNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = UVFlipCalc } },
+                    { NodeType.InstantiateNode, new NodeAttributes { type = "Modifier", name = "InstantiateNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = InstantiateCalc } },
+                    { NodeType.MeshToPointsInstantiateNode, new NodeAttributes { type = "Modifier", name = "MeshToPointsInstantiateNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MeshToPointsInstantiateCalc } },
+                    { NodeType.RaycastHitPositionNode, new NodeAttributes { type = "Modifier", name = "RaycastHitPositionNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = RaycastHitPositionCalc } },
                     // OPERATORS
-                    { NodeType.MaxNode, new NodeAttributes { type = "Operator", name = "MaxNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.MinNode, new NodeAttributes { type = "Operator", name = "MinNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.AddNode, new NodeAttributes { type = "Operator", name = "AddNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.AverageNode, new NodeAttributes { type = "Operator", name = "AverageNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.SubtractNode, new NodeAttributes { type = "Operator", name = "SubtractNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.SumNode, new NodeAttributes { type = "Operator", name = "SumNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.MultiplyNode, new NodeAttributes { type = "Operator", name = "MultiplyNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
-                    { NodeType.DivideNode, new NodeAttributes { type = "Operator", name = "DivideNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = defaultCalc } },
+                    { NodeType.MaxNode, new NodeAttributes { type = "Operator", name = "MaxNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MaxCalc } },
+                    { NodeType.MinNode, new NodeAttributes { type = "Operator", name = "MinNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MinCalc } },
+                    { NodeType.AddNode, new NodeAttributes { type = "Operator", name = "AddNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = AddCalc } },
+                    { NodeType.AverageNode, new NodeAttributes { type = "Operator", name = "AverageNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = AverageCalc } },
+                    { NodeType.SubtractNode, new NodeAttributes { type = "Operator", name = "SubtractNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = SubtractCalc } },
+                    { NodeType.SumNode, new NodeAttributes { type = "Operator", name = "SumNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = SumCalc } },
+                    { NodeType.MultiplyNode, new NodeAttributes { type = "Operator", name = "MultiplyNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MultiplyCalc } },
+                    { NodeType.DivideNode, new NodeAttributes { type = "Operator", name = "DivideNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = DivideCalc } }
                 };
             }
             return nodeTypeInformation_;
@@ -235,6 +235,216 @@ namespace MeshNodes
 
         private static List<object> defaultCalc(List<object> input){
             Debug.Log("Default calculation");
+            return new List<object>();
+        }
+
+        private static List<object> PlaneCalc(List<object> input){
+            Debug.Log("Plane calculation");
+            return new List<object>();
+        }
+
+        private static List<object> CubeCalc(List<object> input){
+            Debug.Log("Cube calculation");
+            return new List<object>();
+        }
+
+        private static List<object> SphereCalc(List<object> input){
+            Debug.Log("Sphere calculation");
+            return new List<object>();
+        }
+
+        private static List<object> CylinderCalc(List<object> input){
+            Debug.Log("Cylinder calculation");
+            return new List<object>();
+        }
+
+        private static List<object> CapsuleCalc(List<object> input){
+            Debug.Log("Capsule calculation");
+            return new List<object>();
+        }
+
+        private static List<object> TorusCalc(List<object> input){
+            Debug.Log("Torus calculation");
+            return new List<object>();
+        }
+
+        private static List<object> TextureCalc(List<object> input){
+            Debug.Log("Texture calculation");
+            return new List<object>();
+        }
+
+        private static List<object> WhiteNoiseCalc(List<object> input){
+            Debug.Log("WhiteNoise calculation");
+            return new List<object>();
+        }
+
+        private static List<object> ConstantCalc(List<object> input){
+            Debug.Log("Constant calculation");
+            return new List<object>();
+        }
+
+        private static List<object> Vector2Calc(List<object> input){
+            Debug.Log("Vector2 calculation");
+            return new List<object>();
+        }
+
+        private static List<object> Vector3Calc(List<object> input){
+            Debug.Log("Vector3 calculation");
+            return new List<object>();
+        }
+
+        private static List<object> Vector4Calc(List<object> input){
+            Debug.Log("Vector4 calculation");
+            return new List<object>();
+        }
+
+        private static List<object> TransformToGameObjectCalc(List<object> input){
+            Debug.Log("TransformToGameObject calculation");
+            return new List<object>();
+        }
+
+        private static List<object> GameObjectToTransformCalc(List<object> input){
+            Debug.Log("GameObjectToTransform calculation");
+            return new List<object>();
+        }
+
+        private static List<object> MeshToSubMeshCalc(List<object> input){
+            Debug.Log("MeshToSubMesh calculation");
+            return new List<object>();
+        }
+
+        private static List<object> SubMeshToMeshCalc(List<object> input){
+            Debug.Log("SubMeshToMesh calculation");
+            return new List<object>();
+        }
+
+        private static List<object> SubdivideCalc(List<object> input){
+            Debug.Log("Subdivide calculation");
+            return new List<object>();
+        }
+
+        private static List<object> ExtrudeCalc(List<object> input){
+            Debug.Log("Extrude calculation");
+            return new List<object>();
+        }
+
+        private static List<object> BevelCalc(List<object> input){
+            Debug.Log("Bevel calculation");
+            return new List<object>();
+        }
+
+        private static List<object> SmoothCalc(List<object> input){
+            Debug.Log("Smooth calculation");
+            return new List<object>();
+        }
+
+        private static List<object> MergeCalc(List<object> input){
+            Debug.Log("Merge calculation");
+            return new List<object>();
+        }
+
+        private static List<object> MergeVertsByDistanceCalc(List<object> input){
+            Debug.Log("MergeVertsByDistance calculation");
+            return new List<object>();
+        }
+
+        private static List<object> SubtractMeshCalc(List<object> input){
+            Debug.Log("SubtractMesh calculation");
+            return new List<object>();
+        }
+
+        private static List<object> UnionMeshCalc(List<object> input){
+            Debug.Log("UnionMesh calculation");
+            return new List<object>();
+        }
+
+        private static List<object> IntersectMeshCalc(List<object> input){
+            Debug.Log("IntersectMesh calculation");
+            return new List<object>();
+        }
+
+        private static List<object> InflateToMeshCalc(List<object> input){
+            Debug.Log("InflateToMesh calculation");
+            return new List<object>();
+        }
+
+        private static List<object> UVfromViewCalc(List<object> input){
+            Debug.Log("UVfromView calculation");
+            return new List<object>();
+        }
+
+        private static List<object> UVScaleCalc(List<object> input){
+            Debug.Log("UVScale calculation");
+            return new List<object>();
+        }
+
+        private static List<object> UVOffsetCalc(List<object> input){
+            Debug.Log("UVOffset calculation");
+            return new List<object>();
+        }
+
+        private static List<object> UVRotateCalc(List<object> input){
+            Debug.Log("UVRotate calculation");
+            return new List<object>();
+        }
+
+        private static List<object> UVFlipCalc(List<object> input){
+            Debug.Log("UVFlip calculation");
+            return new List<object>();
+        }
+
+        private static List<object> InstantiateCalc(List<object> input){
+            Debug.Log("Instantiate calculation");
+            return new List<object>();
+        }
+
+        private static List<object> MeshToPointsInstantiateCalc(List<object> input){
+            Debug.Log("MeshToPointsInstantiate calculation");
+            return new List<object>();
+        }
+
+        private static List<object> RaycastHitPositionCalc(List<object> input){
+            Debug.Log("RaycastHitPosition calculation");
+            return new List<object>();
+        }
+
+        private static List<object> MaxCalc(List<object> input){
+            Debug.Log("Max calculation");
+            return new List<object>();
+        }
+
+        private static List<object> MinCalc(List<object> input){
+            Debug.Log("Min calculation");
+            return new List<object>();
+        }
+
+        private static List<object> AddCalc(List<object> input){
+            Debug.Log("Add calculation");
+            return new List<object>();
+        }
+
+        private static List<object> AverageCalc(List<object> input){
+            Debug.Log("Average calculation");
+            return new List<object>();
+        }
+
+        private static List<object> SubtractCalc(List<object> input){
+            Debug.Log("Subtract calculation");
+            return new List<object>();
+        }
+
+        private static List<object> SumCalc(List<object> input){
+            Debug.Log("Sum calculation");
+            return new List<object>();
+        }
+
+        private static List<object> MultiplyCalc(List<object> input){
+            Debug.Log("Multiply calculation");
+            return new List<object>();
+        }
+
+        private static List<object> DivideCalc(List<object> input){
+            Debug.Log("Divide calculation");
             return new List<object>();
         }
 

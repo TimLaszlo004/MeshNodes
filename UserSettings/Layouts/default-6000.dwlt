@@ -121,8 +121,8 @@ MonoBehaviour:
     y: 0
     width: 477
     height: 1301
-  m_MinSize: {x: 275, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 276, y: 76}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 19}
   m_Panes:
   - {fileID: 19}
@@ -353,8 +353,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "demo\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -2050
-    y: 79
+    x: 511
+    y: 24
     width: 1571
     height: 659
   m_SerializedDataModeController:
@@ -389,8 +389,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Console\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -1815
-    y: 764
+    x: 746
+    y: 24
     width: 1336
     height: 590
   m_SerializedDataModeController:
@@ -1531,8 +1531,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Project\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -2560
-    y: 764
+    x: 0
+    y: 24
     width: 744
     height: 590
   m_SerializedDataModeController:
@@ -1576,7 +1576,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 00a50000
     m_LastClickedID: 42240
-    m_ExpandedIDs: 0000000000a5000002a5000004a5000006a50000ffffff7f
+    m_ExpandedIDs: 0000000000a5000002a5000004a5000006a50000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1684,8 +1684,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -477
-    y: 79
+    x: 2084
+    y: 24
     width: 476
     height: 1275
   m_SerializedDataModeController:
@@ -1733,8 +1733,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Hierarchy\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -2560
-    y: 79
+    x: 0
+    y: 24
     width: 509
     height: 659
   m_SerializedDataModeController:
@@ -1751,8 +1751,8 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: c2a40000
-      m_LastClickedID: 42178
+      m_SelectedIDs: 
+      m_LastClickedID: 0
       m_ExpandedIDs: 1cfbffff
       m_RenameOverlay:
         m_UserAcceptedRename: 0
