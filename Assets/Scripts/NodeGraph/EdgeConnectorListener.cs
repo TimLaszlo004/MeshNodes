@@ -48,7 +48,7 @@ namespace MeshNodes
 
         public void OnDrop(GraphView graphView, Edge edge)
         {
-            // Already handled in NodeVisualElement.OnGraphChange AddEdge function
+            // Already handled in NodeVisualElement.OnGraphChange AddEdge function (action can be added, but do not add new edge)
         }
     }
 }
