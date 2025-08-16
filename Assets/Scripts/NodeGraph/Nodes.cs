@@ -73,7 +73,7 @@ namespace MeshNodes
         GameObject,
         Transform,
         Texture,
-        Invalid // Only use it in 
+        Invalid // Only use it in
     }
 
     public class NodeAttributes{
