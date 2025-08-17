@@ -26,22 +26,26 @@ namespace MeshNodes {
 
         public override VisualElement CreateInspectorGUI()
         {
+            _root = new VisualElement();
             // Add mesh field
             var meshProp = serializedObject.FindProperty("mesh");
             var meshField = new PropertyField(meshProp);
             meshField.Bind(serializedObject);
-            _root = new VisualElement();
             _root.Add(meshField);
-            // _root = new VisualElement();
+
+            var initProp = serializedObject.FindProperty("initType");
+            var initField = new PropertyField(initProp);
+            initField.Bind(serializedObject);
+            _root.Add(initField);
+
+            var originProp = serializedObject.FindProperty("originTexture");
+            var originField = new PropertyField(originProp);
+            originField.Bind(serializedObject);
+            _root.Add(originField);
 
             // Preview panel
             _previewElement = new VisualElement();
-            _previewElement.style.height = 240;
-            // _previewElement.style.flexGrow = 1; //
-            // _previewElement.style.flexShrink = 1; //
-            // _previewElement.style.flexBasis = 0; //
-            // _previewElement.style.height = StyleKeyword.Auto;
-            // _previewElement.style.width = StyleKeyword.Auto;
+            _previewElement.style.height = 480;
             _previewElement.style.marginTop = 8;
             _previewElement.style.borderBottomWidth = 1;
             _previewElement.style.borderTopWidth = 1;
@@ -80,7 +84,7 @@ namespace MeshNodes {
             _cam = camGO.GetComponent<Camera>();
             _cam.cameraType = CameraType.Preview;
             _cam.clearFlags = CameraClearFlags.Color;
-            _cam.backgroundColor = new Color(0.2f, 0.2f, 0.22f);
+            _cam.backgroundColor = new Color(0.25f, 0.25f, 0.28f);
             _cam.enabled = false;
 
             // Root + cube
@@ -219,6 +223,7 @@ namespace MeshNodes {
 
         private void UpdatePreview()
         {
+            // TODO: make paint effect and update list
             if (_cam == null || _rt == null) return;
 
             var yawPitch = Quaternion.Euler(_orbit.y, _orbit.x, 0f);
@@ -237,11 +242,11 @@ namespace MeshNodes {
 
             // Overlay paint markers (in SceneGizmos style)
             Handles.SetCamera(_cam);
-            foreach (var mark in Asset.paintedPoints)
-            {
-                Handles.color = mark.color;
-                Handles.SphereHandleCap(0, mark.position, Quaternion.identity, 0.1f, EventType.Repaint);
-            }
+            // foreach (var mark in Asset.paintedPoints)
+            // {
+            //     Handles.color = Color.red;
+            //     Handles.SphereHandleCap(0, mark.position, Quaternion.identity, 0.1f, EventType.Repaint);
+            // }
         }
 
         private void OnEnable()
@@ -265,12 +270,21 @@ namespace MeshNodes {
         }
 
         private Texture2D getUpdatedTexture(){
-            var texture = new Texture2D(1024, 1024);
-            texture.filterMode = FilterMode.Point;
-            texture.wrapMode = TextureWrapMode.Clamp;
-            texture.SetPixels(new Color[1024 * 1024], 0);
-            texture.Apply();
-            return texture;
+            var subMesh = (SubMesh)target;
+            // TODO: do not instantiate new texture
+            if (subMesh.appliedTexture == null) {
+                if (subMesh.originTexture != null) {
+                    subMesh.appliedTexture = new Texture2D(subMesh.originTexture.width, subMesh.originTexture.height);
+                }
+                else {
+                    subMesh.appliedTexture = new Texture2D(1024, 1024);
+                }
+            }
+            subMesh.appliedTexture.filterMode = FilterMode.Point;
+            subMesh.appliedTexture.wrapMode = TextureWrapMode.Clamp;
+            subMesh.appliedTexture.SetPixels(new Color[subMesh.appliedTexture.width * subMesh.appliedTexture.height], 0);
+            subMesh.appliedTexture.Apply();
+            return subMesh.appliedTexture;
         }
     }
 }

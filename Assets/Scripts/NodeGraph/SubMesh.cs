@@ -3,13 +3,23 @@ using UnityEngine;
 
 namespace MeshNodes
 {
+    public enum InitType{
+         FromBlackWhiteTexture,
+         FromColoredTexture,
+         FromBlueRedTexture,
+         EmptyTexture
+    }
+
     [CreateAssetMenu(fileName = "New SubMesh", menuName = "SubMesh object")]
     public class SubMesh : ScriptableObject
     {
-         public List<int> indices = new List<int>();
-         public List<float> weights = new List<float>();
          public Mesh mesh;
-         public Material material;
+         // public Material material;
+         public InitType initType;
+         public Texture2D originTexture;
+         public Texture2D appliedTexture;
+
+
 
         [System.Serializable]
         public struct PaintMark
