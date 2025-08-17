@@ -46,6 +46,7 @@ namespace MeshNodes
         InstantiateNode,
         MeshToPointsInstantiateNode,
         RaycastHitPositionNode,
+        MoveSubMeshNode,
         // OPERATORS
         MaxNode,
         MinNode,
@@ -133,6 +134,8 @@ namespace MeshNodes
                     { NodeType.InstantiateNode, new NodeAttributes { type = "Modifier", name = "InstantiateNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = InstantiateCalc } },
                     { NodeType.MeshToPointsInstantiateNode, new NodeAttributes { type = "Modifier", name = "MeshToPointsInstantiateNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MeshToPointsInstantiateCalc } },
                     { NodeType.RaycastHitPositionNode, new NodeAttributes { type = "Modifier", name = "RaycastHitPositionNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = RaycastHitPositionCalc } },
+                    { NodeType.MoveSubMeshNode, new NodeAttributes { type = "Modifier", name = "MoveSubMeshNode", helpMessage = "Moves submesh of a mesh by Vector3, relatively", inputPorts = new List<PortType>(PortType.Mesh, PortType.SubMesh, PortType.Vector3), outputPorts = new List<PortType>(PortType.Mesh), Calculate = MoveSubMeshCalc } },
+
                     // OPERATORS
                     { NodeType.MaxNode, new NodeAttributes { type = "Operator", name = "MaxNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MaxCalc } },
                     { NodeType.MinNode, new NodeAttributes { type = "Operator", name = "MinNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MinCalc } },
@@ -405,6 +408,11 @@ namespace MeshNodes
 
         private static List<object> RaycastHitPositionCalc(List<object> input){
             Debug.Log("RaycastHitPosition calculation");
+            return new List<object>();
+        }
+
+        private static List<object> MoveSubMeshCalc(List<object> input){
+            Debug.Log("MoveSubMesh calculation");
             return new List<object>();
         }
 
