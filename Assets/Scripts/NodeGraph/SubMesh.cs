@@ -10,8 +10,23 @@ namespace MeshNodes
          EmptyTexture
     }
 
+    public class SubMesh
+    {
+        public Dictionary<int, float> submesh { get; set;}
+
+        public SubMesh()
+        {
+            submesh = new Dictionary<int, float>();
+        }
+
+        public SubMesh(Dictionary<int, float> initDict)
+        {
+            submesh = initDict;
+        }
+    }
+
     [CreateAssetMenu(fileName = "New SubMesh", menuName = "SubMesh object")]
-    public class SubMesh : ScriptableObject
+    public class SubMeshObject : ScriptableObject
     {
          public Mesh mesh;
          // public Material material;
@@ -29,5 +44,6 @@ namespace MeshNodes
         }
 
         public List<PaintMark> paintedPoints = new List<PaintMark>();
+        public Dictionary<int, float> submesh = new Dictionary<int, float>();
     }
 }

@@ -4,7 +4,7 @@ using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace MeshNodes {
-    [CustomEditor(typeof(SubMesh))]
+    [CustomEditor(typeof(SubMeshObject))]
     public class SubMeshEditor : Editor
     {
         private RenderTexture _rt;
@@ -22,7 +22,7 @@ namespace MeshNodes {
         private float _radius = 1f;
         private bool _dragging;
 
-        private SubMesh Asset => (SubMesh)target;
+        private SubMeshObject Asset => (SubMeshObject)target;
 
         public override VisualElement CreateInspectorGUI()
         {
@@ -97,8 +97,8 @@ namespace MeshNodes {
             var mr = _modelGO.GetComponent<MeshRenderer>();
             _collider = _modelGO.GetComponent<MeshCollider>();
 
-            var subMesh = (SubMesh)target;
-            mf.sharedMesh = subMesh.mesh;
+            var subMeshObject = (SubMeshObject)target;
+            mf.sharedMesh = subMeshObject.mesh;
             // Use a shared material (e.g., Default-SubMesh-Material) but assign a custom, non-persistent texture as its main texture.
             string[] guids = AssetDatabase.FindAssets("Default-SubMesh-Material t:Material");
             if (guids.Length > 0)
@@ -251,7 +251,7 @@ namespace MeshNodes {
 
         private void OnEnable()
         {
-            var asset = (SubMesh)target;
+            var asset = (SubMeshObject)target;
             string path = AssetDatabase.GetAssetPath(asset);
             string filename = System.IO.Path.GetFileNameWithoutExtension(path);
 
@@ -270,21 +270,21 @@ namespace MeshNodes {
         }
 
         private Texture2D getUpdatedTexture(){
-            var subMesh = (SubMesh)target;
+            var subMeshObject = (SubMeshObject)target;
             // TODO: do not instantiate new texture
-            if (subMesh.appliedTexture == null) {
-                if (subMesh.originTexture != null) {
-                    subMesh.appliedTexture = new Texture2D(subMesh.originTexture.width, subMesh.originTexture.height);
+            if (subMeshObject.appliedTexture == null) {
+                if (subMeshObject.originTexture != null) {
+                    subMeshObject.appliedTexture = new Texture2D(subMeshObject.originTexture.width, subMeshObject.originTexture.height);
                 }
                 else {
-                    subMesh.appliedTexture = new Texture2D(1024, 1024);
+                    subMeshObject.appliedTexture = new Texture2D(1024, 1024);
                 }
             }
-            subMesh.appliedTexture.filterMode = FilterMode.Point;
-            subMesh.appliedTexture.wrapMode = TextureWrapMode.Clamp;
-            subMesh.appliedTexture.SetPixels(new Color[subMesh.appliedTexture.width * subMesh.appliedTexture.height], 0);
-            subMesh.appliedTexture.Apply();
-            return subMesh.appliedTexture;
+            subMeshObject.appliedTexture.filterMode = FilterMode.Point;
+            subMeshObject.appliedTexture.wrapMode = TextureWrapMode.Clamp;
+            subMeshObject.appliedTexture.SetPixels(new Color[subMeshObject.appliedTexture.width * subMeshObject.appliedTexture.height], 0);
+            subMeshObject.appliedTexture.Apply();
+            return subMeshObject.appliedTexture;
         }
     }
 }

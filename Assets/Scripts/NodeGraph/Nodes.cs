@@ -27,6 +27,7 @@ namespace MeshNodes
         GameObjectToTransformNode,
         MeshToSubMeshNode,
         SubMeshToMeshNode,
+        TextureToSubMeshNode,
         // MODIFIERS
         SubdivideNode,
         ExtrudeNode,
@@ -115,6 +116,7 @@ namespace MeshNodes
                     { NodeType.GameObjectToTransformNode, new NodeAttributes { type = "Converter", name = "GameObjectToTransformNode", helpMessage = "Get Transform of GameObject", inputPorts = new List<PortType>(){PortType.GameObject}, outputPorts = new List<PortType>(){PortType.Transform}, Calculate = GameObjectToTransformCalc} },
                     { NodeType.MeshToSubMeshNode, new NodeAttributes { type = "Converter", name = "MeshToSubMeshNode", helpMessage = "Convert Mesh to Submesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.SubMesh}, Calculate = MeshToSubMeshCalc} },
                     { NodeType.SubMeshToMeshNode, new NodeAttributes { type = "Converter", name = "SubMeshToMeshNode", helpMessage = "Convert Submesh to Mesh", inputPorts = new List<PortType>(){PortType.SubMesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = SubMeshToMeshCalc} },
+                    { NodeType.TextureToSubMeshNode, new NodeAttributes { type = "Converter", name = "TextureToSubMeshNode", helpMessage = "Convert TextureMap to SubMesh", inputPorts = new List<PortType>(){PortType.Mesh, PortType.Texture}, outputPorts = new List<PortType>(){PortType.SubMesh}, Calculate = TextureToSubMeshCalc} },
                     // MODIFIERS
                     { NodeType.SubdivideNode, new NodeAttributes { type = "Modifier", name = "SubdivideNode", helpMessage = "Subdivide the mesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = SubdivideCalc } },
                     { NodeType.ExtrudeNode, new NodeAttributes { type = "Modifier", name = "ExtrudeNode", helpMessage = "Extrude faces (selected by SubMesh) of mesh (Mesh) by fixed units (Float)", inputPorts = new List<PortType>(){PortType.Mesh, PortType.SubMesh, PortType.Float}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = ExtrudeCalc } },
@@ -321,6 +323,38 @@ namespace MeshNodes
             return new List<object>();
         }
 
+        private static List<object> TextureToSubMeshCalc(List<object> input){
+            Mesh mesh = input[0] as Mesh;
+            Texture2D texture = input[1] as Texture2D;
+
+            Dictionary<int, float> vertexWeightDict = new Dictionary<int, float>();
+
+            if (mesh != null && texture != null)
+            {
+                Vector3[] vertices = mesh.vertices;
+                Vector2[] uvs = mesh.uv;
+
+                for (int i = 0; i < vertices.Length; i++)
+                {
+                    Vector2 uv = (uvs != null && uvs.Length > i) ? uvs[i] : Vector2.zero;
+
+                    // Clamp UVs to [0,1] just in case
+                    float u = Mathf.Clamp01(uv.x);
+                    float v = Mathf.Clamp01(uv.y);
+
+                    // Convert UV to texture pixel coordinates
+                    int x = Mathf.Clamp(Mathf.RoundToInt(u * (texture.width - 1)), 0, texture.width - 1);
+                    int y = Mathf.Clamp(Mathf.RoundToInt(v * (texture.height - 1)), 0, texture.height - 1);
+
+                    vertexWeightDict[i] = texture.GetPixel(x, y).r;
+                }
+            }
+
+
+
+            return new List<object>(){new SubMesh(vertexWeightDict)};
+        }
+
         private static List<object> SubdivideCalc(List<object> input){
             Debug.Log("Subdivide calculation");
             return new List<object>();
@@ -412,8 +446,33 @@ namespace MeshNodes
         }
 
         private static List<object> MoveSubMeshCalc(List<object> input){
-            Debug.Log("MoveSubMesh calculation");
-            return new List<object>();
+            Mesh mesh = input[0] as Mesh;
+            SubMesh subMesh = input[1] as SubMesh;
+            Vector3 vector = (Vector3)input[2];
+
+            if (mesh == null || subMesh == null)
+            {
+                Debug.LogWarning("MoveSubMeshCalc: mesh or subMesh is null.");
+                return new List<object>();
+            }
+
+            Vector3[] vertices = mesh.vertices;
+
+            foreach (var kvp in subMesh.submesh)
+            {
+                int index = kvp.Key;
+                float weight = kvp.Value;
+                if (index >= 0 && index < vertices.Length)
+                {
+                    vertices[index] += weight * vector;
+                }
+            }
+
+            mesh.vertices = vertices;
+            mesh.RecalculateBounds();
+            mesh.RecalculateNormals();
+
+            return new List<object> { mesh };
         }
 
         private static List<object> MaxCalc(List<object> input){

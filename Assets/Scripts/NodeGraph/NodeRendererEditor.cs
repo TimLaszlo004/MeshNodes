@@ -116,14 +116,14 @@ namespace MeshNodes
                             nodeRenderer.inputVariables[inputIndex] = newMeshValue;
                         }
                     }
-                    else if(input.Type == PortType.SubMesh) {
-                        SubMesh submeshValue = nodeRenderer.inputVariables[inputIndex] as SubMesh;
-                        SubMesh newSubMeshValue = (SubMesh)EditorGUILayout.ObjectField(input.Name, submeshValue, typeof(SubMesh), true);
-                        if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
-                        {
-                            nodeRenderer.inputVariables[inputIndex] = newSubMeshValue;
-                        }
-                    }
+                    // else if(input.Type == PortType.SubMesh) {
+                    //     SubMesh submeshValue = nodeRenderer.inputVariables[inputIndex] as SubMesh;
+                    //     SubMesh newSubMeshValue = (SubMesh)EditorGUILayout.ObjectField(input.Name, submeshValue, typeof(SubMesh), true);
+                    //     if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
+                    //     {
+                    //         nodeRenderer.inputVariables[inputIndex] = newSubMeshValue;
+                    //     }
+                    // }
                     else if(input.Type == PortType.GameObject) {
                         GameObject goValue = nodeRenderer.inputVariables[inputIndex] as GameObject;
                         GameObject newGoValue = (GameObject)EditorGUILayout.ObjectField(input.Name, goValue, typeof(GameObject), true);
