@@ -9,7 +9,7 @@ namespace MeshNodes
          FromBlueRedTexture,
          EmptyTexture
     }
-
+    [System.Serializable]
     public class SubMesh
     {
         public Dictionary<int, float> submesh { get; set;}
@@ -25,7 +25,7 @@ namespace MeshNodes
         }
     }
 
-    [CreateAssetMenu(fileName = "New SubMesh", menuName = "SubMesh object")]
+    [CreateAssetMenu(fileName = "New SubMeshObject", menuName = "SubMesh object")]
     public class SubMeshObject : ScriptableObject
     {
          public Mesh mesh;

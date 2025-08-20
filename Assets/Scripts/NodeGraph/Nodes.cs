@@ -48,6 +48,7 @@ namespace MeshNodes
         MeshToPointsInstantiateNode,
         RaycastHitPositionNode,
         MoveSubMeshNode,
+        SetMeshOfGameObjectNode,
         // OPERATORS
         MaxNode,
         MinNode,
@@ -57,6 +58,8 @@ namespace MeshNodes
         SumNode,
         MultiplyNode,
         DivideNode,
+        // CLONERS
+        CloneMeshNode
 
     }
 
@@ -137,7 +140,7 @@ namespace MeshNodes
                     { NodeType.MeshToPointsInstantiateNode, new NodeAttributes { type = "Modifier", name = "MeshToPointsInstantiateNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MeshToPointsInstantiateCalc } },
                     { NodeType.RaycastHitPositionNode, new NodeAttributes { type = "Modifier", name = "RaycastHitPositionNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = RaycastHitPositionCalc } },
                     { NodeType.MoveSubMeshNode, new NodeAttributes { type = "Modifier", name = "MoveSubMeshNode", helpMessage = "Moves submesh of a mesh by Vector3, relatively", inputPorts = new List<PortType>(){PortType.Mesh, PortType.SubMesh, PortType.Vector3}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = MoveSubMeshCalc } },
-
+                    { NodeType.SetMeshOfGameObjectNode, new NodeAttributes { type = "Modifier", name = "SetMeshOfGameObjectNode", helpMessage = "Set mesh of GameObject (gets MeshFilter if there is one, else creates one and then sets the mesh)", inputPorts = new List<PortType>(){PortType.GameObject, PortType.Mesh}, outputPorts = new List<PortType>(){PortType.GameObject}, Calculate = SetMeshOfGameObjectCalc } },
                     // OPERATORS
                     { NodeType.MaxNode, new NodeAttributes { type = "Operator", name = "MaxNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MaxCalc } },
                     { NodeType.MinNode, new NodeAttributes { type = "Operator", name = "MinNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MinCalc } },
@@ -146,7 +149,9 @@ namespace MeshNodes
                     { NodeType.SubtractNode, new NodeAttributes { type = "Operator", name = "SubtractNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = SubtractCalc } },
                     { NodeType.SumNode, new NodeAttributes { type = "Operator", name = "SumNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = SumCalc } },
                     { NodeType.MultiplyNode, new NodeAttributes { type = "Operator", name = "MultiplyNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = MultiplyCalc } },
-                    { NodeType.DivideNode, new NodeAttributes { type = "Operator", name = "DivideNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = DivideCalc } }
+                    { NodeType.DivideNode, new NodeAttributes { type = "Operator", name = "DivideNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = DivideCalc } },
+                    // CLONERS
+                    { NodeType.CloneMeshNode, new NodeAttributes { type = "Cloner", name = "CloneMeshNode", helpMessage = "Copy Mesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = CloneMeshCalc} },
                 };
             }
             return nodeTypeInformation_;
@@ -327,6 +332,15 @@ namespace MeshNodes
             Mesh mesh = input[0] as Mesh;
             Texture2D texture = input[1] as Texture2D;
 
+            if (mesh == null) {
+                Debug.LogWarning("Mesh is null");
+                return new List<object>();
+            }
+            if (texture == null) {
+                Debug.LogWarning("Texture is null");
+                return new List<object>();
+            }
+
             Dictionary<int, float> vertexWeightDict = new Dictionary<int, float>();
 
             if (mesh != null && texture != null)
@@ -350,9 +364,13 @@ namespace MeshNodes
                 }
             }
 
-
-
             return new List<object>(){new SubMesh(vertexWeightDict)};
+        }
+
+        private static List<object> CloneMeshCalc(List<object> input){
+            Mesh mesh = input[0] as Mesh;
+            Mesh newMesh = UnityEngine.Object.Instantiate(mesh);
+            return new List<object>(){newMesh};
         }
 
         private static List<object> SubdivideCalc(List<object> input){
@@ -457,7 +475,6 @@ namespace MeshNodes
             }
 
             Vector3[] vertices = mesh.vertices;
-
             foreach (var kvp in subMesh.submesh)
             {
                 int index = kvp.Key;
@@ -473,6 +490,20 @@ namespace MeshNodes
             mesh.RecalculateNormals();
 
             return new List<object> { mesh };
+        }
+
+        private static List<object> SetMeshOfGameObjectCalc(List<object> input){
+            GameObject gameObject  = input[0] as GameObject;
+            Mesh mesh  = input[1] as Mesh;
+
+            MeshFilter meshFilter = gameObject.GetComponent<MeshFilter>();
+            if (meshFilter == null)
+            {
+                meshFilter = gameObject.AddComponent<MeshFilter>();
+            }
+            meshFilter.sharedMesh = mesh;
+
+            return new List<object>(){gameObject};
         }
 
         private static List<object> MaxCalc(List<object> input){

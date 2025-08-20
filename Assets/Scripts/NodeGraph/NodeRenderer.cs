@@ -59,7 +59,7 @@ namespace MeshNodes
             {
                 RunGraph();
             }
-            
+
         }
 
         void Start()
@@ -93,11 +93,13 @@ namespace MeshNodes
                 RunGraph();
             }
         }
-       
+
 
         void RunGraph(){
             if (rootElement == null || !isGraphTreeBuilt){
                 BuildGraphTree();
+            } else {
+                ClearGraph(rootElement);
             }
 
             // run functions
@@ -133,15 +135,13 @@ namespace MeshNodes
                         break;
                     }
                     List<object> result = StaticNodeData.GetNodeAttributes(currentElement.SerializedNode.NodeType).Calculate(input);
-                    
+
                     // cache value
                     currentElement.CachedValue = result;
                     currentElement.IsCached = true;
                     currentElement = currentElement.Parent;
                 }
-
             }
-
         }
 
         void BuildGraphTree(){
@@ -186,7 +186,7 @@ namespace MeshNodes
                         currentParent = currentParent.Parent;
                         hasParent = currentParent != null && currentParent.SerializedNode != null;
                     }
-                    
+
 
                     if (skip) continue;
 
@@ -221,6 +221,15 @@ namespace MeshNodes
             foreach (var child in element.Children)
             {
                 printGraph(child, depth + 1);
+            }
+        }
+
+        void ClearGraph(RenderGraphElement rootElement){
+            rootElement.IsCached = false;
+            rootElement.CachedValue = null;
+            foreach (var child in rootElement.Children)
+            {
+                ClearGraph(child);
             }
         }
     }
