@@ -420,9 +420,21 @@ namespace MeshNodes
             }
             if (changed)
             {
+                List<RenderGraphElement> elements = new List<RenderGraphElement>();
+                elements.AddRange(rootElement.Children);
+                while(elements.Count > 0)
+                {
+                    var element = elements[0];
+                    if (element.SerializedNode != null){
+                        if (StaticNodeData.GetNodeAttributes(element.SerializedNode.NodeType).type == "Cloner"){
+                            UncachePathToOutput(element);
+                        }
+                        elements.AddRange(element.Children);
+                    }
+                    elements.RemoveAt(0);
+                }
                 cachedInputVariables = new List<object>(inputVariablesWithObjects);
             }
-            // printGraph(rootElement);
         }
     }
 }
