@@ -17,14 +17,16 @@ namespace MeshNodes
             GUI.enabled = true;
             EditorGUILayout.PropertyField(serializedObject.FindProperty("nodeObject"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("renderType"));
+            GUIStyle buttonStyle = new GUIStyle(GUI.skin.button);
+            buttonStyle.fontStyle = FontStyle.Bold;
+            buttonStyle.fontSize = 14;
+            buttonStyle.fixedHeight = 40;
+            buttonStyle.margin = new RectOffset(0, 0, 10, 10);
+            if (GUILayout.Button("CLEAR CACHE", buttonStyle))
+            {
+                nodeRenderer.ClearGraph();
+            }
             if (nodeRenderer.RenderType == RenderType.OnButtonPressed) {
-                // Show button options
-                GUIStyle buttonStyle = new GUIStyle(GUI.skin.button);
-                buttonStyle.fontStyle = FontStyle.Bold;
-                buttonStyle.fontSize = 14;
-                buttonStyle.fixedHeight = 40;
-                buttonStyle.margin = new RectOffset(0, 0, 10, 10);
-
                 if (GUILayout.Button("RENDER", buttonStyle))
                 {
                     nodeRenderer.OnButtonPressed();
@@ -153,7 +155,7 @@ namespace MeshNodes
                     }
                 }
             }
-            // serializedObject.ApplyModifiedProperties();
+            serializedObject.ApplyModifiedProperties();
         }
     }
 }

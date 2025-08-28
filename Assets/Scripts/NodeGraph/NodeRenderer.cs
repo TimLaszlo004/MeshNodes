@@ -185,9 +185,9 @@ namespace MeshNodes
 
 
         void RunGraph(){
-            if (inputVariables.Count != inputVariablesWithObjects.Count) {
-                InitializeInputVariables();
-            }
+            InitializeInputVariables();
+            // if (inputVariables.Count != inputVariablesWithObjects.Count) {
+            // }
             if (rootElement == null || !isGraphTreeBuilt){
                 BuildGraphTree();
             } else {
@@ -237,6 +237,7 @@ namespace MeshNodes
         }
 
         void InitializeInputVariables(){
+            inputVariablesWithObjects.Clear();
             foreach (var input in inputVariables)
             {
                 inputVariablesWithObjects.Add(input.GetValue());
@@ -248,7 +249,6 @@ namespace MeshNodes
             rootElement = new RenderGraphElement();
             foreach (var nd in nodeData.SerializedNodes)
             {
-                // Debug.Log($"Found node: {nd.NodeGuid} of type {StaticNodeData.GetNodeAttributes(nd.NodeType).name}");
                 if (nd.NodeType == NodeType.OutputNode)
                 {
                     var childElement = new RenderGraphElement { SerializedNode = nd, Parent = rootElement };
@@ -315,7 +315,7 @@ namespace MeshNodes
 
             if (element.SerializedNode != null) {
                 string indent = new string(' ', depth * 2);
-                Debug.Log($"{indent}Node: {element.SerializedNode.NodeGuid} Type: {StaticNodeData.GetNodeAttributes(element.SerializedNode.NodeType).name}");
+                Debug.Log($"{indent}Node: {element.SerializedNode.NodeGuid} Type: {StaticNodeData.GetNodeAttributes(element.SerializedNode.NodeType).name} cached: {element.IsCached}");
             }
             foreach (var child in element.Children)
             {
@@ -323,13 +323,22 @@ namespace MeshNodes
             }
         }
 
-        public void ClearGraph(RenderGraphElement rootElement){
+        void ClearGraph(RenderGraphElement rootElement){
+            if (rootElement == null)
+                return;
             rootElement.IsCached = false;
             rootElement.CachedValue = null;
             foreach (var child in rootElement.Children)
             {
                 ClearGraph(child);
             }
+        }
+
+        public void ClearGraph(){
+            if (rootElement == null)
+                return;
+
+            ClearGraph(rootElement);
         }
 
         public void CheckForChangesInInput(NodeData graphData){
@@ -365,14 +374,16 @@ namespace MeshNodes
             RenderGraphElement GetElementByNodeGuid(string nodeGuid, RenderGraphElement rootElement)
             {
                 List<RenderGraphElement> elements = new List<RenderGraphElement>();
-                elements.Add(rootElement);
+                elements.AddRange(rootElement.Children);
                 while(elements.Count > 0)
                 {
                     var element = elements[0];
-                    if (element.SerializedNode.NodeGuid == nodeGuid){
-                        return element;
-                    } else {
-                        elements.AddRange(element.Children);
+                    if (element.SerializedNode != null){
+                        if (element.SerializedNode.NodeGuid == nodeGuid){
+                            return element;
+                        } else {
+                            elements.AddRange(element.Children);
+                        }
                     }
                     elements.RemoveAt(0);
                 }
@@ -381,7 +392,6 @@ namespace MeshNodes
 
             if (cachedInputVariables == null) {
                 cachedInputVariables = new List<object>(inputVariablesWithObjects);
-                Debug.Log($"Cached input variables initialized with size of {cachedInputVariables.Count}");
                 return;
             }
 
@@ -396,13 +406,11 @@ namespace MeshNodes
                 // Compare inputVariables and cachedInputVariables
                 for (int i = 0; i < inputVariablesWithObjects.Count; i++)
                 {
-                    Debug.Log($"list exists: {cachedInputVariables != null} and size is {cachedInputVariables?.Count ?? 0}");
                     if ((inputVariablesWithObjects[i] == null && cachedInputVariables[i] != null) ||
                         (inputVariablesWithObjects[i] != null && !inputVariablesWithObjects[i].Equals(cachedInputVariables[i])))
                     {
                         foreach (var edge in graphData.SerializedEdges){
                             if(edge.TargetMemberID == i && GetNodeByGuid(edge.TargetNodeGuid, graphData).NodeGuid == inputNode.SerializedNode.NodeGuid){
-                                Debug.Log($"Input variable ({i}) changed for node");
                                 UncachePathToOutput(GetElementByNodeGuid(edge.SourceNodeGuid, rootElement));
                             }
                         }
@@ -414,6 +422,7 @@ namespace MeshNodes
             {
                 cachedInputVariables = new List<object>(inputVariablesWithObjects);
             }
+            // printGraph(rootElement);
         }
     }
 }
