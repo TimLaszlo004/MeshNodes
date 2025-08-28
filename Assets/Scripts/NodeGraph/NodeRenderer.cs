@@ -23,6 +23,91 @@ namespace MeshNodes
         }
     }
 
+    [System.Serializable]
+    public class InputVariable
+    {
+        public PortType type;
+
+        public float floatValue;
+        public int intValue;
+        public bool boolValue;
+        public Color colorValue;
+        public Vector2 vector2Value;
+        public Vector3 vector3Value;
+        public Vector4 vector4Value;
+        public Mesh meshValue;
+        public GameObject gameObjectValue;
+        public Transform transformValue;
+        public Texture textureValue;
+
+        public InputVariable(PortType type){
+            this.type = type;
+        }
+
+        public InputVariable(PortType type, object value){
+            this.type = type;
+            SetValue(value);
+        }
+
+        // Extend with other supported types as needed
+
+        public object GetValue()
+        {
+            switch (type)
+            {
+                case PortType.Float: return floatValue;
+                case PortType.Int: return intValue;
+                case PortType.Bool: return boolValue;
+                case PortType.Color: return colorValue;
+                case PortType.Vector2: return vector2Value;
+                case PortType.Vector3: return vector3Value;
+                case PortType.Vector4: return vector4Value;
+                case PortType.Mesh: return meshValue;
+                case PortType.GameObject: return gameObjectValue;
+                case PortType.Transform: return transformValue;
+                case PortType.Texture: return textureValue;
+                default: return null;
+            }
+        }
+
+        public void SetValue(object value)
+        {
+            switch (type)
+            {
+                case PortType.Float: floatValue = (float)value; break;
+                case PortType.Int: intValue = (int)value; break;
+                case PortType.Bool: boolValue = (bool)value; break;
+                case PortType.Color: colorValue = (Color)value; break;
+                case PortType.Vector2: vector2Value = (Vector2)value; break;
+                case PortType.Vector3: vector3Value = (Vector3)value; break;
+                case PortType.Vector4: vector4Value = (Vector4)value; break;
+                case PortType.Mesh: meshValue = (Mesh)value; break;
+                case PortType.GameObject: gameObjectValue = (GameObject)value; break;
+                case PortType.Transform: transformValue = (Transform)value; break;
+                case PortType.Texture: textureValue = (Texture)value; break;
+            }
+        }
+
+        public void SetValue(PortType portType, object value)
+        {
+            this.type = portType;
+            switch (type)
+            {
+                case PortType.Float: floatValue = (float)value; break;
+                case PortType.Int: intValue = (int)value; break;
+                case PortType.Bool: boolValue = (bool)value; break;
+                case PortType.Color: colorValue = (Color)value; break;
+                case PortType.Vector2: vector2Value = (Vector2)value; break;
+                case PortType.Vector3: vector3Value = (Vector3)value; break;
+                case PortType.Vector4: vector4Value = (Vector4)value; break;
+                case PortType.Mesh: meshValue = (Mesh)value; break;
+                case PortType.GameObject: gameObjectValue = (GameObject)value; break;
+                case PortType.Transform: transformValue = (Transform)value; break;
+                case PortType.Texture: textureValue = (Texture)value; break;
+            }
+        }
+    }
+
     public class RenderGraphElement
     {
         public bool Unfolded = false;
@@ -41,7 +126,12 @@ namespace MeshNodes
         public NodeObject nodeObject;
 
         [SerializeField]
-        public List<object> inputVariables = new List<object>();
+        public List<InputVariable> inputVariables = new List<InputVariable>();
+        List<object> inputVariablesWithObjects = new List<object>();
+
+
+        List<object> cachedInputVariables = null;
+        Dictionary<string, object> newVariables = new Dictionary<string, object>();
 
         [SerializeField]
         RenderType renderType = RenderType.Awake;
@@ -59,7 +149,6 @@ namespace MeshNodes
             {
                 RunGraph();
             }
-
         }
 
         void Start()
@@ -96,10 +185,13 @@ namespace MeshNodes
 
 
         void RunGraph(){
+            if (inputVariables.Count != inputVariablesWithObjects.Count) {
+                InitializeInputVariables();
+            }
             if (rootElement == null || !isGraphTreeBuilt){
                 BuildGraphTree();
             } else {
-                ClearGraph(rootElement);
+                CheckForChangesInInput(nodeObject.GraphData);
             }
 
             // run functions
@@ -112,7 +204,7 @@ namespace MeshNodes
                 foreach (var child in currentElement.Children)
                 {
                     if (!isUltimate && child.SerializedNode.NodeType == NodeType.InputNode) {
-                        child.CachedValue = inputVariables;
+                        child.CachedValue = inputVariablesWithObjects;
                         child.IsCached = true;
                     }
                     if (!child.IsCached)
@@ -134,13 +226,20 @@ namespace MeshNodes
                         isFinished = true;
                         break;
                     }
-                    List<object> result = StaticNodeData.GetNodeAttributes(currentElement.SerializedNode.NodeType).Calculate(input);
+                    List<object> result = StaticNodeData.GetNodeAttributes(currentElement.SerializedNode.NodeType).Calculate(input, newVariables, currentElement.SerializedNode.NodeGuid);
 
                     // cache value
                     currentElement.CachedValue = result;
                     currentElement.IsCached = true;
                     currentElement = currentElement.Parent;
                 }
+            }
+        }
+
+        void InitializeInputVariables(){
+            foreach (var input in inputVariables)
+            {
+                inputVariablesWithObjects.Add(input.GetValue());
             }
         }
 
@@ -224,12 +323,96 @@ namespace MeshNodes
             }
         }
 
-        void ClearGraph(RenderGraphElement rootElement){
+        public void ClearGraph(RenderGraphElement rootElement){
             rootElement.IsCached = false;
             rootElement.CachedValue = null;
             foreach (var child in rootElement.Children)
             {
                 ClearGraph(child);
+            }
+        }
+
+        public void CheckForChangesInInput(NodeData graphData){
+            if (rootElement == null)
+                return;
+
+            // Helper function to recursively find all InputNodes and return their RenderGraphElements
+            void FindInputNodes(RenderGraphElement element, List<RenderGraphElement> inputNodes)
+            {
+                if (element == null) return;
+                if (element.SerializedNode != null && element.SerializedNode.NodeType == NodeType.InputNode)
+                {
+                    inputNodes.Add(element);
+                }
+                foreach (var child in element.Children)
+                {
+                    FindInputNodes(child, inputNodes);
+                }
+            }
+
+            // Helper function to mark all nodes from a given node up to the OutputNode as uncached
+            void UncachePathToOutput(RenderGraphElement node)
+            {
+                RenderGraphElement current = node;
+                while (current != null)
+                {
+                    current.IsCached = false;
+                    current.CachedValue = null;
+                    current = current.Parent;
+                }
+            }
+
+            RenderGraphElement GetElementByNodeGuid(string nodeGuid, RenderGraphElement rootElement)
+            {
+                List<RenderGraphElement> elements = new List<RenderGraphElement>();
+                elements.Add(rootElement);
+                while(elements.Count > 0)
+                {
+                    var element = elements[0];
+                    if (element.SerializedNode.NodeGuid == nodeGuid){
+                        return element;
+                    } else {
+                        elements.AddRange(element.Children);
+                    }
+                    elements.RemoveAt(0);
+                }
+                return null;
+            }
+
+            if (cachedInputVariables == null) {
+                cachedInputVariables = new List<object>(inputVariablesWithObjects);
+                Debug.Log($"Cached input variables initialized with size of {cachedInputVariables.Count}");
+                return;
+            }
+
+            // Find all InputNodes in the graph
+            List<RenderGraphElement> inputNodeElements = new List<RenderGraphElement>();
+            FindInputNodes(rootElement, inputNodeElements);
+
+            // For each InputNode, compare inputVariables with cachedInputVariables
+            bool changed = false;
+            foreach (var inputNode in inputNodeElements)
+            {
+                // Compare inputVariables and cachedInputVariables
+                for (int i = 0; i < inputVariablesWithObjects.Count; i++)
+                {
+                    Debug.Log($"list exists: {cachedInputVariables != null} and size is {cachedInputVariables?.Count ?? 0}");
+                    if ((inputVariablesWithObjects[i] == null && cachedInputVariables[i] != null) ||
+                        (inputVariablesWithObjects[i] != null && !inputVariablesWithObjects[i].Equals(cachedInputVariables[i])))
+                    {
+                        foreach (var edge in graphData.SerializedEdges){
+                            if(edge.TargetMemberID == i && GetNodeByGuid(edge.TargetNodeGuid, graphData).NodeGuid == inputNode.SerializedNode.NodeGuid){
+                                Debug.Log($"Input variable ({i}) changed for node");
+                                UncachePathToOutput(GetElementByNodeGuid(edge.SourceNodeGuid, rootElement));
+                            }
+                        }
+                        changed = true;
+                    }
+                }
+            }
+            if (changed)
+            {
+                cachedInputVariables = new List<object>(inputVariablesWithObjects);
             }
         }
     }

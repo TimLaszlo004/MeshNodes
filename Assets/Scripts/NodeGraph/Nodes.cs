@@ -78,7 +78,7 @@ namespace MeshNodes
         GameObject,
         Transform,
         Texture,
-        Invalid // Only use it in
+        Invalid
     }
 
     public class NodeAttributes{
@@ -87,7 +87,7 @@ namespace MeshNodes
         public string helpMessage = "DEFAULT HELP MESSAGE";
         public List<PortType> inputPorts;
         public List<PortType> outputPorts;
-        public Func<List<object>, List<object>> Calculate = null;
+        public Func<List<object>, Dictionary<string, object>, string, List<object>> Calculate = null;
 
     }
 
@@ -243,92 +243,92 @@ namespace MeshNodes
             return PortType.Any;
         }
 
-        private static List<object> defaultCalc(List<object> input){
+        private static List<object> defaultCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Default calculation");
             return new List<object>();
         }
 
-        private static List<object> PlaneCalc(List<object> input){
+        private static List<object> PlaneCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Plane calculation");
             return new List<object>();
         }
 
-        private static List<object> CubeCalc(List<object> input){
+        private static List<object> CubeCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Cube calculation");
             return new List<object>();
         }
 
-        private static List<object> SphereCalc(List<object> input){
+        private static List<object> SphereCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Sphere calculation");
             return new List<object>();
         }
 
-        private static List<object> CylinderCalc(List<object> input){
+        private static List<object> CylinderCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Cylinder calculation");
             return new List<object>();
         }
 
-        private static List<object> CapsuleCalc(List<object> input){
+        private static List<object> CapsuleCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Capsule calculation");
             return new List<object>();
         }
 
-        private static List<object> TorusCalc(List<object> input){
+        private static List<object> TorusCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Torus calculation");
             return new List<object>();
         }
 
-        private static List<object> TextureCalc(List<object> input){
+        private static List<object> TextureCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Texture calculation");
             return new List<object>();
         }
 
-        private static List<object> WhiteNoiseCalc(List<object> input){
+        private static List<object> WhiteNoiseCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("WhiteNoise calculation");
             return new List<object>();
         }
 
-        private static List<object> ConstantCalc(List<object> input){
+        private static List<object> ConstantCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Constant calculation");
             return new List<object>();
         }
 
-        private static List<object> Vector2Calc(List<object> input){
+        private static List<object> Vector2Calc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Vector2 calculation");
             return new List<object>();
         }
 
-        private static List<object> Vector3Calc(List<object> input){
+        private static List<object> Vector3Calc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Vector3 calculation");
             return new List<object>();
         }
 
-        private static List<object> Vector4Calc(List<object> input){
+        private static List<object> Vector4Calc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Vector4 calculation");
             return new List<object>();
         }
 
-        private static List<object> TransformToGameObjectCalc(List<object> input){
+        private static List<object> TransformToGameObjectCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("TransformToGameObject calculation");
             return new List<object>();
         }
 
-        private static List<object> GameObjectToTransformCalc(List<object> input){
+        private static List<object> GameObjectToTransformCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("GameObjectToTransform calculation");
             return new List<object>();
         }
 
-        private static List<object> MeshToSubMeshCalc(List<object> input){
+        private static List<object> MeshToSubMeshCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("MeshToSubMesh calculation");
             return new List<object>();
         }
 
-        private static List<object> SubMeshToMeshCalc(List<object> input){
+        private static List<object> SubMeshToMeshCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("SubMeshToMesh calculation");
             return new List<object>();
         }
 
-        private static List<object> TextureToSubMeshCalc(List<object> input){
+        private static List<object> TextureToSubMeshCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Mesh mesh = input[0] as Mesh;
             Texture2D texture = input[1] as Texture2D;
 
@@ -367,103 +367,114 @@ namespace MeshNodes
             return new List<object>(){new SubMesh(vertexWeightDict)};
         }
 
-        private static List<object> CloneMeshCalc(List<object> input){
+        private static List<object> CloneMeshCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Mesh mesh = input[0] as Mesh;
-            Mesh newMesh = UnityEngine.Object.Instantiate(mesh);
-            return new List<object>(){newMesh};
+            if (cachedNewVars.ContainsKey(nodeID))
+            {
+                Mesh cachedMesh = cachedNewVars[nodeID] as Mesh;
+                cachedMesh.SetVertices(mesh.vertices);
+                cachedMesh.SetNormals(mesh.normals);
+                cachedMesh.SetUVs(0, mesh.uv);
+                cachedMesh.SetTriangles(mesh.triangles, 0);
+                return new List<object>(){cachedMesh};
+            } else {
+                Mesh newMesh = UnityEngine.Object.Instantiate(mesh);
+                cachedNewVars[nodeID] = newMesh;
+                return new List<object>(){newMesh};
+            }
         }
 
-        private static List<object> SubdivideCalc(List<object> input){
+        private static List<object> SubdivideCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Subdivide calculation");
             return new List<object>();
         }
 
-        private static List<object> ExtrudeCalc(List<object> input){
+        private static List<object> ExtrudeCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Extrude calculation");
             return new List<object>();
         }
 
-        private static List<object> BevelCalc(List<object> input){
+        private static List<object> BevelCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Bevel calculation");
             return new List<object>();
         }
 
-        private static List<object> SmoothCalc(List<object> input){
+        private static List<object> SmoothCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Smooth calculation");
             return new List<object>();
         }
 
-        private static List<object> MergeCalc(List<object> input){
+        private static List<object> MergeCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Merge calculation");
             return new List<object>();
         }
 
-        private static List<object> MergeVertsByDistanceCalc(List<object> input){
+        private static List<object> MergeVertsByDistanceCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("MergeVertsByDistance calculation");
             return new List<object>();
         }
 
-        private static List<object> SubtractMeshCalc(List<object> input){
+        private static List<object> SubtractMeshCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("SubtractMesh calculation");
             return new List<object>();
         }
 
-        private static List<object> UnionMeshCalc(List<object> input){
+        private static List<object> UnionMeshCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("UnionMesh calculation");
             return new List<object>();
         }
 
-        private static List<object> IntersectMeshCalc(List<object> input){
+        private static List<object> IntersectMeshCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("IntersectMesh calculation");
             return new List<object>();
         }
 
-        private static List<object> InflateToMeshCalc(List<object> input){
+        private static List<object> InflateToMeshCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("InflateToMesh calculation");
             return new List<object>();
         }
 
-        private static List<object> UVfromViewCalc(List<object> input){
+        private static List<object> UVfromViewCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("UVfromView calculation");
             return new List<object>();
         }
 
-        private static List<object> UVScaleCalc(List<object> input){
+        private static List<object> UVScaleCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("UVScale calculation");
             return new List<object>();
         }
 
-        private static List<object> UVOffsetCalc(List<object> input){
+        private static List<object> UVOffsetCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("UVOffset calculation");
             return new List<object>();
         }
 
-        private static List<object> UVRotateCalc(List<object> input){
+        private static List<object> UVRotateCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("UVRotate calculation");
             return new List<object>();
         }
 
-        private static List<object> UVFlipCalc(List<object> input){
+        private static List<object> UVFlipCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("UVFlip calculation");
             return new List<object>();
         }
 
-        private static List<object> InstantiateCalc(List<object> input){
+        private static List<object> InstantiateCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Instantiate calculation");
             return new List<object>();
         }
 
-        private static List<object> MeshToPointsInstantiateCalc(List<object> input){
+        private static List<object> MeshToPointsInstantiateCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("MeshToPointsInstantiate calculation");
             return new List<object>();
         }
 
-        private static List<object> RaycastHitPositionCalc(List<object> input){
+        private static List<object> RaycastHitPositionCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("RaycastHitPosition calculation");
             return new List<object>();
         }
 
-        private static List<object> MoveSubMeshCalc(List<object> input){
+        private static List<object> MoveSubMeshCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Mesh mesh = input[0] as Mesh;
             SubMesh subMesh = input[1] as SubMesh;
             Vector3 vector = (Vector3)input[2];
@@ -492,7 +503,7 @@ namespace MeshNodes
             return new List<object> { mesh };
         }
 
-        private static List<object> SetMeshOfGameObjectCalc(List<object> input){
+        private static List<object> SetMeshOfGameObjectCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             GameObject gameObject  = input[0] as GameObject;
             Mesh mesh  = input[1] as Mesh;
 
@@ -506,42 +517,42 @@ namespace MeshNodes
             return new List<object>(){gameObject};
         }
 
-        private static List<object> MaxCalc(List<object> input){
+        private static List<object> MaxCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Max calculation");
             return new List<object>();
         }
 
-        private static List<object> MinCalc(List<object> input){
+        private static List<object> MinCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Min calculation");
             return new List<object>();
         }
 
-        private static List<object> AddCalc(List<object> input){
+        private static List<object> AddCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Add calculation");
             return new List<object>();
         }
 
-        private static List<object> AverageCalc(List<object> input){
+        private static List<object> AverageCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Average calculation");
             return new List<object>();
         }
 
-        private static List<object> SubtractCalc(List<object> input){
+        private static List<object> SubtractCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Subtract calculation");
             return new List<object>();
         }
 
-        private static List<object> SumCalc(List<object> input){
+        private static List<object> SumCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Sum calculation");
             return new List<object>();
         }
 
-        private static List<object> MultiplyCalc(List<object> input){
+        private static List<object> MultiplyCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Multiply calculation");
             return new List<object>();
         }
 
-        private static List<object> DivideCalc(List<object> input){
+        private static List<object> DivideCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
             Debug.Log("Divide calculation");
             return new List<object>();
         }

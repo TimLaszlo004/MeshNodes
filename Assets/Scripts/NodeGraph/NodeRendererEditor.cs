@@ -44,7 +44,7 @@ namespace MeshNodes
                                 nodeRenderer.inputVariables.Clear();
                             }
                             while (nodeRenderer.inputVariables.Count < nodeRenderer.nodeObject.GraphData.InputPorts.Count) {
-                                nodeRenderer.inputVariables.Add(null);
+                                nodeRenderer.inputVariables.Add(new InputVariable(PortType.Invalid));
                             }
                         }
                     }
@@ -53,99 +53,99 @@ namespace MeshNodes
                     int inputIndex = nodeRenderer.nodeObject.GraphData.InputPorts.IndexOf(input);
 
                     if (input.Type == PortType.Float) {
-                        float floatValue = nodeRenderer.inputVariables[inputIndex] == null ? 0f : nodeRenderer.inputVariables[inputIndex] is float ? (float)nodeRenderer.inputVariables[inputIndex] : 0f;
+                        float floatValue = nodeRenderer.inputVariables[inputIndex].GetValue() == null ? 0f : nodeRenderer.inputVariables[inputIndex].GetValue() is float ? (float)nodeRenderer.inputVariables[inputIndex].GetValue() : 0f;
                         float newFloatValue = EditorGUILayout.FloatField(input.Name, floatValue);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newFloatValue;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.Float, newFloatValue);
                         }
                     }
                     else if(input.Type == PortType.Int) {
-                        int intValue = nodeRenderer.inputVariables[inputIndex] == null ? 0 : nodeRenderer.inputVariables[inputIndex] is int ? (int)nodeRenderer.inputVariables[inputIndex] : 0;
+                        int intValue = nodeRenderer.inputVariables[inputIndex].GetValue() == null ? 0 : nodeRenderer.inputVariables[inputIndex].GetValue() is int ? (int)nodeRenderer.inputVariables[inputIndex].GetValue() : 0;
                         int newIntValue = EditorGUILayout.IntField(input.Name, intValue);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newIntValue;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.Int, newIntValue);
                         }
                     }
                     else if(input.Type == PortType.Bool) {
-                        bool boolValue = nodeRenderer.inputVariables[inputIndex] == null ? false : nodeRenderer.inputVariables[inputIndex] is bool ? (bool)nodeRenderer.inputVariables[inputIndex] : false;
+                        bool boolValue = nodeRenderer.inputVariables[inputIndex].GetValue() == null ? false : nodeRenderer.inputVariables[inputIndex].GetValue() is bool ? (bool)nodeRenderer.inputVariables[inputIndex].GetValue() : false;
                         bool newBoolValue = EditorGUILayout.Toggle(input.Name, boolValue);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newBoolValue;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.Bool, newBoolValue);
                         }
                     }
                     else if(input.Type == PortType.Color) {
-                        Color colorValue = nodeRenderer.inputVariables[inputIndex] == null ? Color.white : nodeRenderer.inputVariables[inputIndex] is Color ? (Color)nodeRenderer.inputVariables[inputIndex] : Color.white;
+                        Color colorValue = nodeRenderer.inputVariables[inputIndex].GetValue() == null ? Color.white : nodeRenderer.inputVariables[inputIndex].GetValue() is Color ? (Color)nodeRenderer.inputVariables[inputIndex].GetValue() : Color.white;
                         Color newColorValue = EditorGUILayout.ColorField(input.Name, colorValue);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newColorValue;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.Color, newColorValue);
                         }
                     }
                     else if(input.Type == PortType.Vector2) {
-                        Vector2 vector2Value = nodeRenderer.inputVariables[inputIndex] == null ? Vector2.zero : nodeRenderer.inputVariables[inputIndex] is Vector2 ? (Vector2)nodeRenderer.inputVariables[inputIndex] : Vector2.zero;
+                        Vector2 vector2Value = nodeRenderer.inputVariables[inputIndex].GetValue() == null ? Vector2.zero : nodeRenderer.inputVariables[inputIndex].GetValue() is Vector2 ? (Vector2)nodeRenderer.inputVariables[inputIndex].GetValue() : Vector2.zero;
                         Vector2 newVector2Value = EditorGUILayout.Vector2Field(input.Name, vector2Value);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newVector2Value;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.Vector2, newVector2Value);
                         }
                     }
                     else if(input.Type == PortType.Vector3) {
-                        Vector3 vector3Value = nodeRenderer.inputVariables[inputIndex] == null ? Vector3.zero : nodeRenderer.inputVariables[inputIndex] is Vector3 ? (Vector3)nodeRenderer.inputVariables[inputIndex] : Vector3.zero;
+                        Vector3 vector3Value = nodeRenderer.inputVariables[inputIndex].GetValue() == null ? Vector3.zero : nodeRenderer.inputVariables[inputIndex].GetValue() is Vector3 ? (Vector3)nodeRenderer.inputVariables[inputIndex].GetValue() : Vector3.zero;
                         Vector3 newVector3Value = EditorGUILayout.Vector3Field(input.Name, vector3Value);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newVector3Value;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.Vector3, newVector3Value);
                         }
                     }
                     else if(input.Type == PortType.Vector4) {
-                        Vector4 vector4Value = nodeRenderer.inputVariables[inputIndex] == null ? Vector4.zero : nodeRenderer.inputVariables[inputIndex] is Vector4 ? (Vector4)nodeRenderer.inputVariables[inputIndex] : Vector4.zero;
+                        Vector4 vector4Value = nodeRenderer.inputVariables[inputIndex].GetValue() == null ? Vector4.zero : nodeRenderer.inputVariables[inputIndex].GetValue() is Vector4 ? (Vector4)nodeRenderer.inputVariables[inputIndex].GetValue() : Vector4.zero;
                         Vector4 newVector4Value = EditorGUILayout.Vector4Field(input.Name, vector4Value);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newVector4Value;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.Vector4, newVector4Value);
                         }
                     }
                     else if(input.Type == PortType.Mesh) {
-                        Mesh meshValue = nodeRenderer.inputVariables[inputIndex] as Mesh;
+                        Mesh meshValue = nodeRenderer.inputVariables[inputIndex].GetValue() as Mesh;
                         Mesh newMeshValue = (Mesh)EditorGUILayout.ObjectField(input.Name, meshValue, typeof(Mesh), false);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newMeshValue;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.Mesh, newMeshValue);
                         }
                     }
                     // else if(input.Type == PortType.SubMesh) {
-                    //     SubMesh submeshValue = nodeRenderer.inputVariables[inputIndex] as SubMesh;
+                    //     SubMesh submeshValue = nodeRenderer.inputVariables[inputIndex].GetValue() as SubMesh;
                     //     SubMesh newSubMeshValue = (SubMesh)EditorGUILayout.ObjectField(input.Name, submeshValue, typeof(SubMesh), true);
                     //     if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                     //     {
-                    //         nodeRenderer.inputVariables[inputIndex] = newSubMeshValue;
+                    //         nodeRenderer.inputVariables[inputIndex].SetValue(PortType.SubMesh, newSubMeshValue);
                     //     }
                     // }
                     else if(input.Type == PortType.GameObject) {
-                        GameObject goValue = nodeRenderer.inputVariables[inputIndex] as GameObject;
+                        GameObject goValue = nodeRenderer.inputVariables[inputIndex].GetValue() as GameObject;
                         GameObject newGoValue = (GameObject)EditorGUILayout.ObjectField(input.Name, goValue, typeof(GameObject), true);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newGoValue;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.GameObject, newGoValue);
                         }
                     }
                     else if(input.Type == PortType.Transform) {
-                        Transform transformValue = nodeRenderer.inputVariables[inputIndex] as Transform;
+                        Transform transformValue = nodeRenderer.inputVariables[inputIndex].GetValue() as Transform;
                         Transform newTransformValue = (Transform)EditorGUILayout.ObjectField(input.Name, transformValue, typeof(Transform), true);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newTransformValue;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.Transform, newTransformValue);
                         }
                     }
                     else if(input.Type == PortType.Texture) {
-                        Texture textureValue = nodeRenderer.inputVariables[inputIndex] as Texture;
+                        Texture textureValue = nodeRenderer.inputVariables[inputIndex].GetValue() as Texture;
                         Texture newTextureValue = (Texture)EditorGUILayout.ObjectField(input.Name, textureValue, typeof(Texture), false);
                         if (nodeRenderer.inputVariables != null && nodeRenderer.inputVariables.Count > inputIndex)
                         {
-                            nodeRenderer.inputVariables[inputIndex] = newTextureValue;
+                            nodeRenderer.inputVariables[inputIndex].SetValue(PortType.Texture, newTextureValue);
                         }
                     }
                     else {
@@ -153,7 +153,7 @@ namespace MeshNodes
                     }
                 }
             }
-            serializedObject.ApplyModifiedProperties();
+            // serializedObject.ApplyModifiedProperties();
         }
     }
 }
