@@ -11,6 +11,8 @@ namespace MeshNodes
 {
     public class NodeEditorWindow : EditorWindow
     {
+        private static NodeEditorWindow instance;
+        [SerializeField]
         private NodeObject nodeObject_;
 
         private NodeVisualElement graphVisualElement_;
@@ -31,7 +33,6 @@ namespace MeshNodes
 
                 if (graphVisualElement_ != null)
                 {
-                    graphVisualElement_.saveRequested += UpdateAsset;
                     graphVisualElement_.showInProjectRequested += PingAsset;
                     graphVisualElement_.StretchToParentSize();
                     this.rootVisualElement.Add(graphVisualElement_);
@@ -42,6 +43,21 @@ namespace MeshNodes
         public string SelectedGuid
         {
             get { return selectedGuid_; }
+        }
+
+        [InitializeOnLoadMethod]
+        private static void OnEditorLoad()
+        {
+            // string path = EditorPrefs.GetString(LastGraphKey, string.Empty);
+            // if (!string.IsNullOrEmpty(path))
+            // {
+            //     var graph = AssetDatabase.LoadAssetAtPath<NodeObject>(path);
+            //     if (graph != null)
+            //     {
+            //         var window = GetWindow<GraphEditorWindow>("Graph Editor");
+            //         window.OpenGraph(graph);
+            //     }
+            // }
         }
 
         public void Initialize(string guid, NodeObject nodeObject)
@@ -137,7 +153,7 @@ namespace MeshNodes
                 var importer = AssetImporter.GetAtPath(path) as NodeAssetImporter;
                 if (importer == null)
                     return;
-                
+
                 File.WriteAllText(path, EditorJsonUtility.ToJson(nodeObject_.GraphData, true));
                 importer.SaveAndReimport();
                 AssetDatabase.ImportAsset(path);

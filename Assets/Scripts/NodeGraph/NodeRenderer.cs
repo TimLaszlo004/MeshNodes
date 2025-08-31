@@ -116,7 +116,7 @@ namespace MeshNodes
         public SerializedNode SerializedNode;
         public List<RenderGraphElement> Children = new List<RenderGraphElement>();
         public List<PortPair> ChildrenPorts = new List<PortPair>();
-        public RenderGraphElement Parent = null;
+        public List<RenderGraphElement> Parents = null;
         List<SerializedNode> processedNodes = new List<SerializedNode>();
     }
 
@@ -231,7 +231,7 @@ namespace MeshNodes
                     // cache value
                     currentElement.CachedValue = result;
                     currentElement.IsCached = true;
-                    currentElement = currentElement.Parent;
+                    currentElement = currentElement.Parents[0];
                 }
             }
         }
@@ -251,7 +251,7 @@ namespace MeshNodes
             {
                 if (nd.NodeType == NodeType.OutputNode)
                 {
-                    var childElement = new RenderGraphElement { SerializedNode = nd, Parent = rootElement };
+                    var childElement = new RenderGraphElement { SerializedNode = nd, Parents = new List<RenderGraphElement> { rootElement } };
                     rootElement.Children.Add(childElement);
                     UnfoldElement(childElement, nodeData);
                 }
@@ -259,22 +259,31 @@ namespace MeshNodes
             isGraphTreeBuilt = true;
         }
 
-        List<SerializedNode> processedNodes = new List<SerializedNode>();
+        Dictionary<string, RenderGraphElement> processedNodeGuids = new Dictionary<string, RenderGraphElement>();
 
         void UnfoldElement(RenderGraphElement rootElement, NodeData graphData)
         {
             if (rootElement == null || graphData == null)
                 return;
 
-            processedNodes.Add(rootElement.SerializedNode);
+            processedNodeGuids[rootElement.SerializedNode.NodeGuid] = rootElement;
             // find children and unfold them
             foreach (var edge in graphData.SerializedEdges)
             {
                 if (edge.SourceNodeGuid == rootElement.SerializedNode.NodeGuid)
                 {
-                    var childElement = new RenderGraphElement { SerializedNode = GetNodeByGuid(edge.TargetNodeGuid, graphData), Parent = rootElement };
+                    RenderGraphElement childElement = null;
+                    bool isAlreadyUnfolded = false;
+                    if (processedNodeGuids.ContainsKey(edge.TargetNodeGuid)) {
+                        // skip this thing and add parent to previously created RenderGraphElement
+                        processedNodeGuids[edge.TargetNodeGuid].Parents.Add(rootElement);
+                        childElement = processedNodeGuids[edge.TargetNodeGuid];
+                        isAlreadyUnfolded = true;
+                    } else {
+                        childElement = new RenderGraphElement { SerializedNode = GetNodeByGuid(edge.TargetNodeGuid, graphData), Parents = new List<RenderGraphElement>(){rootElement} };
+                    }
                     bool skip = false;
-                    bool hasParent = childElement.Parent != null && childElement.Parent.SerializedNode != null;
+                    bool hasParent = childElement.Parents != null && childElement.Parents[0] != null && childElement.Parents[0].SerializedNode != null;
                     RenderGraphElement currentParent = rootElement;
                     while (hasParent) {
                         if (StaticNodeData.IsSameNode(currentParent.SerializedNode, childElement.SerializedNode)) {
@@ -282,16 +291,17 @@ namespace MeshNodes
                             skip = true;
                             break;
                         }
-                        currentParent = currentParent.Parent;
+                        currentParent = currentParent.Parents[0];
                         hasParent = currentParent != null && currentParent.SerializedNode != null;
                     }
-
 
                     if (skip) continue;
 
                     rootElement.Children.Add(childElement);
                     rootElement.ChildrenPorts.Add(new PortPair(edge.TargetMemberID, edge.SourceMemberID));
-                    UnfoldElement(childElement, graphData);
+                    if (!isAlreadyUnfolded){
+                        UnfoldElement(childElement, graphData);
+                    }
                 }
             }
             rootElement.Unfolded = true;
@@ -362,12 +372,13 @@ namespace MeshNodes
             // Helper function to mark all nodes from a given node up to the OutputNode as uncached
             void UncachePathToOutput(RenderGraphElement node)
             {
-                RenderGraphElement current = node;
-                while (current != null)
+                List<RenderGraphElement> parents = new List<RenderGraphElement>(){node};
+                while (parents.Count > 0)
                 {
-                    current.IsCached = false;
-                    current.CachedValue = null;
-                    current = current.Parent;
+                    parents[0].IsCached = false;
+                    parents[0].CachedValue = null;
+                    parents.RemoveAt(0);
+                    parents.AddRange(parents[0].Parents);
                 }
             }
 

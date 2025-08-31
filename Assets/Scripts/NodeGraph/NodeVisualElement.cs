@@ -20,8 +20,6 @@ namespace MeshNodes
         private bool reloadGraph_;
         private List<ISelectable> lastSelection_ = new List<ISelectable>();
 
-        public Action saveRequested { get; set; }
-
         public Action showInProjectRequested { get; set; }
 
         public NodeGraphView GraphView => graphView_;
@@ -35,10 +33,10 @@ namespace MeshNodes
             var toolbar = new IMGUIContainer(() =>
             {
                 GUILayout.BeginHorizontal(EditorStyles.toolbar);
-                // if (GUILayout.Button("Save Asset", EditorStyles.toolbarButton))
-                // {
-                //     saveRequested?.Invoke();
-                // }
+                if (GUILayout.Button("Save Asset", EditorStyles.toolbarButton))
+                {
+                    SaveAsset();
+                }
 
                 // GUILayout.Space(6);
                 if (GUILayout.Button("Show In Project", EditorStyles.toolbarButton))
@@ -76,7 +74,7 @@ namespace MeshNodes
             });
             Add(toolbar);
 
-            graphView_ = new NodeGraphView(nodeObject_)
+            graphView_ = new NodeGraphView(nodeObject_, editorWindow_)
             {
                 name = "GraphView",
             };
@@ -116,7 +114,7 @@ namespace MeshNodes
         private void LoadElements()
         {
             bool errorCorrected = false;
-            
+
             for (int i = nodeObject_.GraphData.SerializedNodes.Count - 1; i > -1; --i)
             {
                 AddNode(nodeObject_.GraphData.SerializedNodes[i]);
@@ -134,12 +132,12 @@ namespace MeshNodes
 
             // foreach (var node in graphView_.nodes.ToList())
             // {
-                
+
             // }
 
             if (errorCorrected)
             {
-                saveRequested?.Invoke();
+                SaveAsset();
             }
         }
 
@@ -287,7 +285,7 @@ namespace MeshNodes
                 }));
             }
         }
-    
+
         private void KeyDown(KeyDownEvent evt)
         {
             if (evt.keyCode == KeyCode.Space && !evt.shiftKey && !evt.altKey && !evt.ctrlKey && !evt.commandKey)
@@ -298,7 +296,13 @@ namespace MeshNodes
             }
             else if (evt.ctrlKey && evt.keyCode == KeyCode.S)
             {
+                SaveAsset();
             }
+        }
+
+        private void SaveAsset(){
+            UnityEditor.EditorUtility.SetDirty(nodeObject_);
+            AssetDatabase.SaveAssets();
         }
 
         private bool IsForbiddenNodeType(NodeType nodeType)
@@ -436,7 +440,7 @@ namespace MeshNodes
                 }
             }
         }
-       
+
         public void AddEdge(Edge edgeView)
         {
             nodeObject_.GraphData.SerializedEdges.Add(SerializedEdgeFromEdge(edgeView));

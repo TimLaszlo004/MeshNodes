@@ -96,22 +96,6 @@ MonoBehaviour:
       SourceMemberID: 1
       TargetNodeGuid: b729a9f2-a985-47d7-b5ae-92953321c068
       TargetMemberID: 0
-    - SourceNodeGuid: f146e915-698f-4cf3-8b2b-3cf204725f14
-      SourceMemberID: 2
-      TargetNodeGuid: 0048bef8-367d-49e2-bd51-0ddf7bd5f260
-      TargetMemberID: 5
-    - SourceNodeGuid: fd3abe9c-0376-4a66-b9c9-c5d4ccb5dcd6
-      SourceMemberID: 2
-      TargetNodeGuid: 0048bef8-367d-49e2-bd51-0ddf7bd5f260
-      TargetMemberID: 6
-    - SourceNodeGuid: bf2d8b4c-6be9-40c2-8d86-94fbbd5fef90
-      SourceMemberID: 2
-      TargetNodeGuid: 0048bef8-367d-49e2-bd51-0ddf7bd5f260
-      TargetMemberID: 7
-    - SourceNodeGuid: b10ca6ee-e969-47fb-b818-67d1fee2b14e
-      SourceMemberID: 2
-      TargetNodeGuid: 0048bef8-367d-49e2-bd51-0ddf7bd5f260
-      TargetMemberID: 8
     - SourceNodeGuid: 488447c2-6e59-4a3f-81fe-554efc20ae6a
       SourceMemberID: 0
       TargetNodeGuid: 0048bef8-367d-49e2-bd51-0ddf7bd5f260

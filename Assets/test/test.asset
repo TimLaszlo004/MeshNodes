@@ -13,6 +13,31 @@ MonoBehaviour:
   m_Name: test
   m_EditorClassIdentifier: 
   nodeGraphData_:
-    serializedNodes_: []
-    serializedEdges_: []
-    inputPorts_: []
+    serializedNodes_:
+    - NodeType: 0
+      NodeGuid: d9ee66a2-0a05-40c0-bd73-f07e3cb71185
+      NodePosition: {x: 90, y: 166}
+    - NodeType: 38
+      NodeGuid: f54d612a-1d7f-488a-9530-9bd373abcae4
+      NodePosition: {x: 460, y: 116}
+    - NodeType: 1
+      NodeGuid: b98a9adf-76b1-46c3-bc6d-78a694050ef4
+      NodePosition: {x: 789, y: 233}
+    serializedEdges_:
+    - SourceNodeGuid: f54d612a-1d7f-488a-9530-9bd373abcae4
+      SourceMemberID: 0
+      TargetNodeGuid: d9ee66a2-0a05-40c0-bd73-f07e3cb71185
+      TargetMemberID: 1
+    - SourceNodeGuid: f54d612a-1d7f-488a-9530-9bd373abcae4
+      SourceMemberID: 1
+      TargetNodeGuid: d9ee66a2-0a05-40c0-bd73-f07e3cb71185
+      TargetMemberID: 0
+    - SourceNodeGuid: b98a9adf-76b1-46c3-bc6d-78a694050ef4
+      SourceMemberID: 0
+      TargetNodeGuid: f54d612a-1d7f-488a-9530-9bd373abcae4
+      TargetMemberID: 0
+    inputPorts_:
+    - Name: Mesh
+      Type: 1
+    - Name: GameObject
+      Type: 10
