@@ -17,16 +17,27 @@ namespace MeshNodes
 	public class NodeGraphView : GraphView
 	{
 		public NodeObject NodeObject { get; private set; }
-		NodeEditorWindow editorWindow_ = null;
+		NodeVisualElement visualElement_ = null;
+
+		public struct NodeCopyData {
+			public NodeType nodeType;
+			public Vector2 relativePosition;
+			public NodeCopyData(NodeType nodeType, Vector2 relativePosition)
+			{
+				this.nodeType = nodeType;
+				this.relativePosition = relativePosition;
+			}
+		}
+		List<NodeCopyData> copyBuffer = new List<NodeCopyData>() {new NodeCopyData { nodeType = NodeType.InputNode, relativePosition = new Vector2(-250, 100) }, new NodeCopyData { nodeType = NodeType.OutputNode, relativePosition = new Vector2(250, 100) }};
 
 		public NodeGraphView()
 		{
 		}
 
-		public NodeGraphView(NodeObject nodeObject, NodeEditorWindow editorWindow) : this()
+		public NodeGraphView(NodeObject nodeObject, NodeVisualElement visualElement) : this()
 		{
 			NodeObject = nodeObject;
-			editorWindow_ = editorWindow;
+			visualElement_ = visualElement;
 		}
 
 		public override List<Port> GetCompatiblePorts(Port startPort, NodeAdapter nodeAdapter)
@@ -139,15 +150,21 @@ namespace MeshNodes
             base.BuildContextualMenu(evt);
 
             Vector2 screenMousePosition = evt.mousePosition;
-            Vector2 windowMousePosition = editorWindow_.rootVisualElement.WorldToLocal(screenMousePosition);
+            Vector2 windowMousePosition = visualElement_.EditorWindow.rootVisualElement.WorldToLocal(screenMousePosition);
             Vector2 graphMousePosition = contentViewContainer.WorldToLocal(windowMousePosition);
 
+            List<NodeView> selectedNodes = new List<NodeView>();
 
+            foreach (var element in selection)
+            {
+                if (element is NodeView node)
+                    selectedNodes.Add(node);
+            }
 
-            RemoveAndReplaceMenuItem(evt.menu, "Copy", (e) => test(graphMousePosition));
-            RemoveAndReplaceMenuItem(evt.menu, "Cut", (e) => { test(graphMousePosition); test(graphMousePosition); });
-            RemoveAndReplaceMenuItem(evt.menu, "Paste", (e) => test(graphMousePosition));
-            RemoveAndReplaceMenuItem(evt.menu, "Duplicate", (e) => test(graphMousePosition));
+            RemoveAndReplaceMenuItem(evt.menu, "Copy", (e) => Copy(selectedNodes, graphMousePosition));
+            RemoveAndReplaceMenuItem(evt.menu, "Cut", (e) => { Copy(selectedNodes, graphMousePosition); Delete(selectedNodes); });
+            RemoveAndReplaceMenuItem(evt.menu, "Paste", (e) => Paste(graphMousePosition));
+            RemoveAndReplaceMenuItem(evt.menu, "Duplicate", (e) => { Copy(selectedNodes, graphMousePosition); Paste(graphMousePosition); });
         }
 
         private void RemoveAndReplaceMenuItem(DropdownMenu menu, string actionName, Action<DropdownMenuAction> menuAction)
@@ -168,50 +185,25 @@ namespace MeshNodes
             }
         }
 
-        void test(Vector2 position){
-            Debug.Log($"Test at position {position}");
+        public void Copy(List<NodeView> selection, Vector2 graphMousePosition)
+        {
+            copyBuffer.Clear();
+            foreach (var node in selection) {
+                copyBuffer.Add(new NodeCopyData(node.type, node.position-graphMousePosition));
+            }
         }
 
-		// public override bool CanCopySelection()
-  //       {
-  //           return selection.OfType<NodeView>().Any();
-  //       }
+        public void Paste(Vector2 position)
+        {
+            foreach (var nodeData in copyBuffer){
+                visualElement_.AddNode(nodeData.nodeType, StaticNodeData.GetNodeAttributes(nodeData.nodeType), nodeData.relativePosition + position);
+            }
+        }
 
-  //       public override void CopySelection()
-  //       {
-  //           var selectedNodes = selection.OfType<NodeView>().ToList();
-  //           if (selectedNodes.Count == 0) return;
-
-  //           var buffer = new NodeTypeCopyBuffer();
-  //           buffer.nodeTypes = selectedNodes.Select(n => n.type).ToList();
-
-  //           string json = EditorJsonUtility.ToJson(buffer);
-  //           EditorGUIUtility.systemCopyBuffer = json;
-  //       }
-
-  //       public override bool CanPaste()
-  //       {
-  //           string json = EditorGUIUtility.systemCopyBuffer;
-  //           return !string.IsNullOrEmpty(json) && json.Contains("nodeTypes");
-  //       }
-
-  //       public override void Paste()
-  //       {
-  //           string json = EditorGUIUtility.systemCopyBuffer;
-  //           if (string.IsNullOrEmpty(json)) return;
-
-  //           var buffer = new NodeTypeCopyBuffer();
-  //           EditorJsonUtility.FromJsonOverwrite(json, buffer);
-
-  //           // You may want to get the mouse position or a default position for new nodes
-  //           Vector2 pastePosition = new Vector2(100, 100); // Example position
-
-  //           foreach (var nodeType in buffer.nodeTypes)
-  //           {
-  //               // Replace this with your actual node creation logic
-  //               AddNode(nodeType, pastePosition);
-  //               pastePosition += new Vector2(30, 30); // Offset each pasted node
-  //           }
-  //       }
+        public void Delete(List<NodeView> selection){
+            foreach (var node in selection){
+                visualElement_.RemoveNode(node);
+            }
+        }
     }
 }

@@ -24,6 +24,8 @@ namespace MeshNodes
 
         public NodeGraphView GraphView => graphView_;
 
+        public NodeEditorWindow EditorWindow => editorWindow_;
+
         public NodeVisualElement(NodeEditorWindow editorWindow, NodeObject nodeObject)
         {
             editorWindow_ = editorWindow;
@@ -74,7 +76,7 @@ namespace MeshNodes
             });
             Add(toolbar);
 
-            graphView_ = new NodeGraphView(nodeObject_, editorWindow_)
+            graphView_ = new NodeGraphView(nodeObject_, this)
             {
                 name = "GraphView",
             };
@@ -298,6 +300,38 @@ namespace MeshNodes
             {
                 SaveAsset();
             }
+            else if (evt.ctrlKey && evt.keyCode == KeyCode.C)
+            {
+                List<NodeView> selectedNodes = new List<NodeView>();
+                foreach (var node in graphView_.selection)
+                {
+                    selectedNodes.Add(node as NodeView);
+                }
+                Vector2 screenMousePosition = evt.originalMousePosition;
+                Vector2 windowMousePosition = editorWindow_.rootVisualElement.WorldToLocal(screenMousePosition);
+                Vector2 graphMousePosition = graphView_.contentViewContainer.WorldToLocal(windowMousePosition);
+                graphView_.Copy(selectedNodes, graphMousePosition);
+            }
+            else if (evt.ctrlKey && evt.keyCode == KeyCode.V)
+            {
+                Vector2 screenMousePosition = evt.originalMousePosition;
+                Vector2 windowMousePosition = editorWindow_.rootVisualElement.WorldToLocal(screenMousePosition);
+                Vector2 graphMousePosition = graphView_.contentViewContainer.WorldToLocal(windowMousePosition);
+                graphView_.Paste(graphMousePosition);
+            }
+            else if (evt.ctrlKey && evt.keyCode == KeyCode.X)
+            {
+                List<NodeView> selectedNodes = new List<NodeView>();
+                foreach (var node in graphView_.selection)
+                {
+                    selectedNodes.Add(node as NodeView);
+                }
+                Vector2 screenMousePosition = evt.originalMousePosition;
+                Vector2 windowMousePosition = editorWindow_.rootVisualElement.WorldToLocal(screenMousePosition);
+                Vector2 graphMousePosition = graphView_.contentViewContainer.WorldToLocal(windowMousePosition);
+                graphView_.Copy(selectedNodes, graphMousePosition);
+                graphView_.Delete(selectedNodes);
+            }
         }
 
         private void SaveAsset(){
@@ -368,6 +402,17 @@ namespace MeshNodes
             nodeView.SetPosition(new Rect(serializedNode.NodePosition, new Vector2(200, 150)));
             AddPorts(nodeView, attributes);
             return nodeView;
+        }
+
+        public void RemoveNode(NodeView nodeView)
+        {
+            foreach (var node in nodeObject_.GraphData.SerializedNodes) {
+                if (nodeView.guid == node.NodeGuid) {
+                    nodeObject_.GraphData.SerializedNodes.Remove(node);
+                    break;
+                }
+            }
+            graphView_.RemoveElement(nodeView);
         }
 
         void AddPorts(NodeView node, NodeAttributes attributes)
