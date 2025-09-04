@@ -18,6 +18,7 @@ namespace MeshNodes
         private NodeSearchProvider searchProvider_;
         private IMGUIContainer helpBar_;
         private bool reloadGraph_;
+        private int actionsSinceSave = 0;
         private List<ISelectable> lastSelection_ = new List<ISelectable>();
 
         public Action showInProjectRequested { get; set; }
@@ -61,9 +62,10 @@ namespace MeshNodes
                 {
                     var portType = StaticNodeData.StringToPortType(options[newSelectedOption]);
 
+                    nodeObject_.RegisterCompleteObjectUndo("Add Input Port");
+                    actionsSinceSave++;
                     AddInputPort(portType);
                     nodeObject_.GraphData.InputPorts.Add(new PortEntry { Name = options[newSelectedOption], Type = portType });
-                    nodeObject_.RegisterCompleteObjectUndo("Add Input Port");
                 }
 
 
@@ -172,10 +174,12 @@ namespace MeshNodes
 
         private GraphViewChange GraphViewChanged(GraphViewChange graphViewChange)
         {
+            Debug.Log("GraphViewChanged");
 
             if (graphViewChange.edgesToCreate != null)
             {
                 nodeObject_.RegisterCompleteObjectUndo("Graph Edge Created.");
+                actionsSinceSave++;
                 foreach (var edge in graphViewChange.edgesToCreate)
                 {
                     AddEdge(edge);
@@ -184,6 +188,8 @@ namespace MeshNodes
 
             if (graphViewChange.movedElements != null)
             {
+                nodeObject_.RegisterCompleteObjectUndo("Graph Node Moved.");
+                actionsSinceSave++;
                 foreach (var element in graphViewChange.movedElements)
                 {
                     NodeView node = element as NodeView;
@@ -201,6 +207,7 @@ namespace MeshNodes
             if (graphViewChange.elementsToRemove != null)
             {
                 nodeObject_.RegisterCompleteObjectUndo("Deleted Graph Elements.");
+                actionsSinceSave++;
 
                 foreach (var nodeView in graphViewChange.elementsToRemove.OfType<NodeView>())
                 {
@@ -229,7 +236,7 @@ namespace MeshNodes
                     }
                 }
             }
-
+            SetSavedStateIndicator();
             return graphViewChange;
         }
 
@@ -332,11 +339,18 @@ namespace MeshNodes
                 graphView_.Copy(selectedNodes, graphMousePosition);
                 graphView_.Delete(selectedNodes);
             }
+            else if (evt.ctrlKey && evt.keyCode == KeyCode.Z)
+            {
+                actionsSinceSave--;
+                SetSavedStateIndicator();
+            }
         }
 
         private void SaveAsset(){
             UnityEditor.EditorUtility.SetDirty(nodeObject_);
-            AssetDatabase.SaveAssets();
+            AssetDatabase.SaveAssetIfDirty(nodeObject_);
+            actionsSinceSave = 0;
+            SetSavedStateIndicator();
         }
 
         private bool IsForbiddenNodeType(NodeType nodeType)
@@ -366,6 +380,16 @@ namespace MeshNodes
             return false;
         }
 
+        void SetSavedStateIndicator(){
+            if (actionsSinceSave == 0) {
+                Debug.Log("Saved");
+                editorWindow_.titleContent = new GUIContent(nodeObject_.name);
+            } else {
+                Debug.Log("Unsaved");
+                editorWindow_.titleContent = new GUIContent($"{nodeObject_.name}*");
+            }
+        }
+
         private void AddNode(SerializedNode serializedNode)
         {
             if (IsForbiddenNodeType(serializedNode.NodeType))
@@ -384,6 +408,8 @@ namespace MeshNodes
 
         public NodeView AddNode(NodeType nodeType, NodeAttributes attributes, Vector2 graphMousePosition = default(Vector2))
         {
+            nodeObject_.RegisterCompleteObjectUndo("New Node added");
+            actionsSinceSave++;
             if (IsForbiddenNodeType(nodeType))
             {
                 return null;
@@ -406,6 +432,8 @@ namespace MeshNodes
 
         public void RemoveNode(NodeView nodeView)
         {
+            nodeObject_.RegisterCompleteObjectUndo("Removed node.");
+            actionsSinceSave++;
             foreach (var node in nodeObject_.GraphData.SerializedNodes) {
                 if (nodeView.guid == node.NodeGuid) {
                     nodeObject_.GraphData.SerializedNodes.Remove(node);
@@ -455,7 +483,6 @@ namespace MeshNodes
         private void AddInputPort(PortType portType, string name = "")
         {
             // nodeObject_.GraphData.InputPorts.Add(new PortEntry { Name = name, Type = portType });
-            // nodeObject_.RegisterCompleteObjectUndo("Add Input Port");
 
             foreach (var nodeView in graphView_.nodes.OfType<NodeView>())
             {
@@ -512,6 +539,7 @@ namespace MeshNodes
             }
 
             nodeObject_.RegisterCompleteObjectUndo("Connect Edge");
+            actionsSinceSave++;
             SerializedEdge serializedEdge = new SerializedEdge
             {
                 SourceNodeGuid = targetNode.guid,
