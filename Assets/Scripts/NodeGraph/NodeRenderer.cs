@@ -283,17 +283,34 @@ namespace MeshNodes
                         childElement = new RenderGraphElement { SerializedNode = GetNodeByGuid(edge.TargetNodeGuid, graphData), Parents = new List<RenderGraphElement>(){rootElement} };
                     }
                     bool skip = false;
-                    bool hasParent = childElement.Parents != null && childElement.Parents[0] != null && childElement.Parents[0].SerializedNode != null;
-                    RenderGraphElement currentParent = rootElement;
-                    while (hasParent) {
-                        if (StaticNodeData.IsSameNode(currentParent.SerializedNode, childElement.SerializedNode)) {
+                    // bool hasParent = childElement.Parents != null && childElement.Parents[0] != null && childElement.Parents[0].SerializedNode != null;
+                    // RenderGraphElement currentParent = rootElement;
+                    List<RenderGraphElement> parents = new List<RenderGraphElement>() {rootElement};
+                    while(true) {
+                        if (parents.Count == 0){
+                            break;
+                        }
+                        if (parents[0].SerializedNode == null) {
+                            break;
+                        }
+                        if (StaticNodeData.IsSameNode(parents[0].SerializedNode, childElement.SerializedNode)){
                             Debug.LogWarning($"WARNING: Loop detected in the graph while checking a(n) {StaticNodeData.GetNodeAttributes(childElement.SerializedNode.NodeType).name} node. Skipping edge to prevent infinite loop.");
                             skip = true;
                             break;
+                        } else {
+                            parents.AddRange(parents[0].Parents);
+                            parents.RemoveAt(0);
                         }
-                        currentParent = currentParent.Parents[0];
-                        hasParent = currentParent != null && currentParent.SerializedNode != null;
                     }
+                    // while (hasParent) {
+                    //     if (StaticNodeData.IsSameNode(currentParent.SerializedNode, childElement.SerializedNode)) {
+                    //         Debug.LogWarning($"WARNING: Loop detected in the graph while checking a(n) {StaticNodeData.GetNodeAttributes(childElement.SerializedNode.NodeType).name} node. Skipping edge to prevent infinite loop.");
+                    //         skip = true;
+                    //         break;
+                    //     }
+                    //     currentParent = currentParent.Parents[0];
+                    //     hasParent = currentParent != null && currentParent.SerializedNode != null;
+                    // }
 
                     if (skip) continue;
 
