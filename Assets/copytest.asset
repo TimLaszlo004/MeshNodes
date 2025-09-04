@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac57ee8778b9f974d874f1414763dcc2, type: 3}
+  m_Name: copytest
+  m_EditorClassIdentifier: 
+  nodeGraphData_:
+    serializedNodes_:
+    - NodeType: 0
+      NodeGuid: c50adcdb-e274-4e2c-af9b-78713176d13b
+      NodePosition: {x: -6075, y: 1105}
+    - NodeType: 1
+      NodeGuid: 16b32260-14d8-4cfb-bba8-2f8d04ab6374
+      NodePosition: {x: -5040, y: 1016}
+    - NodeType: 14
+      NodeGuid: 3b251d50-86d4-4c36-98d9-a5937bc04121
+      NodePosition: {x: -5459, y: 1228}
+    - NodeType: 15
+      NodeGuid: 3e2e1bac-6de9-400a-bfd3-8fa772c0fb15
+      NodePosition: {x: -5447, y: 1007}
+    - NodeType: 38
+      NodeGuid: fd8762a6-e3a0-4d95-8615-fc9a55188888
+      NodePosition: {x: -5715, y: 915}
+    - NodeType: 38
+      NodeGuid: c7a9c160-06db-4093-9597-0e537015505f
+      NodePosition: {x: -5224, y: 1342}
+    serializedEdges_:
+    - SourceNodeGuid: fd8762a6-e3a0-4d95-8615-fc9a55188888
+      SourceMemberID: 1
+      TargetNodeGuid: c50adcdb-e274-4e2c-af9b-78713176d13b
+      TargetMemberID: 6
+    - SourceNodeGuid: 3e2e1bac-6de9-400a-bfd3-8fa772c0fb15
+      SourceMemberID: 0
+      TargetNodeGuid: fd8762a6-e3a0-4d95-8615-fc9a55188888
+      TargetMemberID: 0
+    - SourceNodeGuid: 3b251d50-86d4-4c36-98d9-a5937bc04121
+      SourceMemberID: 0
+      TargetNodeGuid: 3e2e1bac-6de9-400a-bfd3-8fa772c0fb15
+      TargetMemberID: 0
+    - SourceNodeGuid: fd8762a6-e3a0-4d95-8615-fc9a55188888
+      SourceMemberID: 0
+      TargetNodeGuid: 3b251d50-86d4-4c36-98d9-a5937bc04121
+      TargetMemberID: 0
+    - SourceNodeGuid: c7a9c160-06db-4093-9597-0e537015505f
+      SourceMemberID: 0
+      TargetNodeGuid: 3b251d50-86d4-4c36-98d9-a5937bc04121
+      TargetMemberID: 0
+    - SourceNodeGuid: 16b32260-14d8-4cfb-bba8-2f8d04ab6374
+      SourceMemberID: 0
+      TargetNodeGuid: c7a9c160-06db-4093-9597-0e537015505f
+      TargetMemberID: 0
+    inputPorts_:
+    - Name: GameObject
+      Type: 10
+    - Name: GameObject
+      Type: 10
+    - Name: GameObject
+      Type: 10
+    - Name: GameObject
+      Type: 10
+    - Name: GameObject
+      Type: 10
+    - Name: GameObject
+      Type: 10
+    - Name: Mesh
+      Type: 1

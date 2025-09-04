@@ -19,10 +19,10 @@ MonoBehaviour:
       NodePosition: {x: 90, y: 166}
     - NodeType: 38
       NodeGuid: f54d612a-1d7f-488a-9530-9bd373abcae4
-      NodePosition: {x: 460, y: 116}
+      NodePosition: {x: 466, y: 96}
     - NodeType: 1
       NodeGuid: b98a9adf-76b1-46c3-bc6d-78a694050ef4
-      NodePosition: {x: 789, y: 233}
+      NodePosition: {x: 1000, y: 197}
     serializedEdges_:
     - SourceNodeGuid: f54d612a-1d7f-488a-9530-9bd373abcae4
       SourceMemberID: 0
@@ -39,5 +39,7 @@ MonoBehaviour:
     inputPorts_:
     - Name: Mesh
       Type: 1
+    - Name: GameObject
+      Type: 10
     - Name: GameObject
       Type: 10
