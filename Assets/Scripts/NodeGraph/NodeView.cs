@@ -1,11 +1,12 @@
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using UnityEditor.Experimental.UIElements.GraphView;
 using UnityEngine.UIElements;
+using UnityEditor.Experimental.UIElements.GraphView;
+using UnityEditor.Experimental.GraphView;
 
 namespace MeshNodes
 {
@@ -21,7 +22,7 @@ namespace MeshNodes
         public Vector2 position => position_;
         public NodeType type => type_;
         public string guid => GUID;
-    
+
         public NodeView(NodeType type)
         {
             this.type_ = type;
@@ -39,3 +40,4 @@ namespace MeshNodes
         }
     }
 }
+#endif

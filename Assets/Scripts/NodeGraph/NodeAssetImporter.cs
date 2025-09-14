@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
@@ -16,7 +17,7 @@ namespace MeshNodes
             List<Object> objectList = new List<Object>();
             ctx.GetObjects(objectList);
 
-            
+
             var textGraph = File.ReadAllText(ctx.assetPath, Encoding.UTF8);
             NodeObject loadedGraphObject = AssetDatabase.LoadAssetAtPath<NodeObject>(ctx.assetPath);
             if (loadedGraphObject == null)
@@ -38,3 +39,4 @@ namespace MeshNodes
         }
     }
 }
+#endif

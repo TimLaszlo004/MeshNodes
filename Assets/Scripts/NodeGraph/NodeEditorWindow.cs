@@ -1,8 +1,9 @@
+#if UNITY_EDITOR
 using System;
 using System.IO;
 using System.Text;
-using UnityEditor;
 using UnityEditor.Experimental.UIElements;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
@@ -69,6 +70,7 @@ namespace MeshNodes
                 GraphVisualElement = new NodeVisualElement(this, nodeObject_);
                 titleContent = new GUIContent(nodeObject_.name);
                 Repaint();
+                graphVisualElement_.FrameAll();
             }
             catch (Exception)
             {
@@ -89,6 +91,7 @@ namespace MeshNodes
                 GraphVisualElement = new NodeVisualElement(this, nodeObject_);
                 titleContent = new GUIContent(nodeObject_.name);
                 Repaint();
+                graphVisualElement_.FrameAll();
             }
             catch (Exception)
             {
@@ -161,3 +164,4 @@ namespace MeshNodes
         }
     }
 }
+#endif

@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEditor.Experimental.GraphView;
 using UnityEditor.Experimental.UIElements.GraphView;
 using UnityEngine;
@@ -52,3 +53,4 @@ namespace MeshNodes
         }
     }
 }
+#endif

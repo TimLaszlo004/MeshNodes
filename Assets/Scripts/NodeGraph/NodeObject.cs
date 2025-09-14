@@ -2,9 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.IO;
+#if UNITY_EDITOR
 using UnityEditor.Callbacks;
 using UnityEditor;
-using System.IO;
+#endif
 
 namespace MeshNodes
 {
@@ -47,6 +49,7 @@ namespace MeshNodes
 			Deserialized?.Invoke();
 		}
 
+#if UNITY_EDITOR
 		[OnOpenAsset]
         public static bool OnOpenAsset(int instanceId, int line)
         {
@@ -73,5 +76,6 @@ namespace MeshNodes
 
 			return true;
         }
+#endif
 	}
 }

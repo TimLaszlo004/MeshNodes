@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
 
@@ -24,6 +25,11 @@ namespace MeshNodes
                 fixedHeight = 40,
                 margin = new RectOffset(0, 0, 10, 10)
             };
+
+            if (GUILayout.Button("CLEAR UNUSED MESHES", buttonStyle))
+            {
+                nodeRenderer.DeleteUnusedMeshes();
+            }
 
             if (GUILayout.Button("CLEAR CACHE", buttonStyle))
             {
@@ -134,3 +140,4 @@ namespace MeshNodes
         }
     }
 }
+#endif

@@ -394,8 +394,10 @@ namespace MeshNodes
                 {
                     parents[0].IsCached = false;
                     parents[0].CachedValue = null;
+                    if (parents[0].Parents != null) {
+                        parents.AddRange(parents[0].Parents);
+                    }
                     parents.RemoveAt(0);
-                    parents.AddRange(parents[0].Parents);
                 }
             }
 
@@ -463,6 +465,10 @@ namespace MeshNodes
                 }
                 cachedInputVariables = new List<object>(inputVariablesWithObjects);
             }
+        }
+
+        public void DeleteUnusedMeshes() {
+            Resources.UnloadUnusedAssets();
         }
     }
 }

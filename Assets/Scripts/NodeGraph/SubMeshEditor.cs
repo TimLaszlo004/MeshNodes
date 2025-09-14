@@ -1,6 +1,7 @@
+#if UNITY_EDITOR
 using UnityEditor;
-using UnityEngine;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace MeshNodes {
@@ -288,3 +289,4 @@ namespace MeshNodes {
         }
     }
 }
+#endif

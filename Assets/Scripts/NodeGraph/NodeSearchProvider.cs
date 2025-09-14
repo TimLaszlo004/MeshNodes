@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
@@ -24,15 +25,15 @@ namespace MeshNodes
         private NodeVisualElement nodeVisualElement_;
         private NodeGraphView graphView_;
         public bool nodeNeedsRepositioning { get; set; }
-        
+
         // for outside port drops
         public Port activePort = null;
         public bool isInputPort = false;
 
         public Vector2 targetPosition { get; private set; }
 
-        public void Initialize(NodeEditorWindow editorWindow, 
-            NodeVisualElement nodeVisualElement, 
+        public void Initialize(NodeEditorWindow editorWindow,
+            NodeVisualElement nodeVisualElement,
             NodeGraphView graphView)
         {
             editorWindow_ = editorWindow;
@@ -42,7 +43,7 @@ namespace MeshNodes
 
         void OnDestroy()
         {
- 
+
         }
 
         public List<SearchTreeEntry> CreateSearchTree(SearchWindowContext context)
@@ -204,3 +205,4 @@ namespace MeshNodes
         }
     }
 }
+#endif

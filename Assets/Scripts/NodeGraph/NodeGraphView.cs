@@ -1,10 +1,10 @@
+#if UNITY_EDITOR
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
-// using UnityEditor.Experimental.UIElements.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
 using System;
+using UnityEditor.Experimental.GraphView;
 
 namespace MeshNodes
 {
@@ -207,3 +207,4 @@ namespace MeshNodes
         }
     }
 }
+#endif

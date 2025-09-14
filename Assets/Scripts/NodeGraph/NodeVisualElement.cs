@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -41,7 +42,6 @@ namespace MeshNodes
                     SaveAsset();
                 }
 
-                // GUILayout.Space(6);
                 if (GUILayout.Button("Show In Project", EditorStyles.toolbarButton))
                 {
                     showInProjectRequested?.Invoke();
@@ -54,7 +54,6 @@ namespace MeshNodes
                 if (newSelectedOption != selectedOption)
                 {
                     EditorPrefs.SetInt("NodeVisualElement_SelectedOption", newSelectedOption);
-                    // Optionally handle option change here
 
                 }
                 GUILayout.Space(6);
@@ -134,18 +133,20 @@ namespace MeshNodes
                 }
             }
 
-            // foreach (var node in graphView_.nodes.ToList())
-            // {
-
-            // }
-
             if (errorCorrected)
             {
                 SaveAsset();
             }
         }
 
-
+        public void FrameAll()
+        {
+            if (graphView_ != null)
+            {
+                // Delay the frame call to ensure graph is initialized
+                UnityEditor.EditorApplication.delayCall += () => graphView_.FrameAll();
+            }
+        }
 
         public void HandleGraphChanges()
         {
@@ -482,8 +483,6 @@ namespace MeshNodes
 
         private void AddInputPort(PortType portType, string name = "")
         {
-            // nodeObject_.GraphData.InputPorts.Add(new PortEntry { Name = name, Type = portType });
-
             foreach (var nodeView in graphView_.nodes.OfType<NodeView>())
             {
                 if (nodeView.type == NodeType.InputNode)
@@ -581,7 +580,6 @@ namespace MeshNodes
             if (foundNodes != 2)
             {
                 Debug.LogWarning($"Could not find nodes for edge: {serializedEdge.SourceNodeGuid} -> {serializedEdge.TargetNodeGuid}");
-                // TODO: delete invalid node and edge
                 return false;
             }
 
@@ -616,3 +614,4 @@ namespace MeshNodes
         }
     }
 }
+#endif

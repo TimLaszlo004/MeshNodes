@@ -1,10 +1,11 @@
+#if UNITY_EDITOR
 using UnityEngine;
+using System.IO;
+using UnityEngine.UIElements;
 using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine.UIElements;
 using UnityEditor.Experimental.GraphView;
 using UnityEditor.Callbacks;
-using System.IO;
 
 namespace MeshNodes
 {
@@ -26,7 +27,7 @@ namespace MeshNodes
 		{
 			var guid = AssetDatabase.AssetPathToGUID(path);
 			var extension = Path.GetExtension(path);
-			
+
 			var foundWindow = false;
 			foreach (var w in Resources.FindObjectsOfTypeAll<NodeEditorWindow>())
 			{
@@ -47,3 +48,4 @@ namespace MeshNodes
 		}
     }
 }
+#endif
