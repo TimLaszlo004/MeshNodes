@@ -58,8 +58,11 @@ namespace MeshNodes
         MultiplyNode,
         DivideNode,
         // CLONERS
-        CloneMeshNode
-
+        CloneMeshNode,
+        CloneTextureNode,
+        CloneTransformNode,
+        CloneGameObjectNode,
+        CloneSubMeshNode
     }
 
     public enum PortType
@@ -151,6 +154,10 @@ namespace MeshNodes
                     { NodeType.DivideNode, new NodeAttributes { type = "Operator", name = "DivideNode", helpMessage = "Vector4 (float-float-float-float) variable", inputPorts = new List<PortType>(), outputPorts = new List<PortType>(), Calculate = DivideCalc } },
                     // CLONERS
                     { NodeType.CloneMeshNode, new NodeAttributes { type = "Cloner", name = "CloneMeshNode", helpMessage = "Copy Mesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = CloneMeshCalc} },
+                    { NodeType.CloneTextureNode, new NodeAttributes { type = "Cloner", name = "CloneTextureNode", helpMessage = "Copy Mesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = CloneTextureCalc} },
+                    { NodeType.CloneTransformNode, new NodeAttributes { type = "Cloner", name = "CloneTransformNode", helpMessage = "Copy Mesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = CloneTransformCalc} },
+                    { NodeType.CloneGameObjectNode, new NodeAttributes { type = "Cloner", name = "CloneGameObjectNode", helpMessage = "Copy Mesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = CloneGameObjectCalc} },
+                    { NodeType.CloneSubMeshNode, new NodeAttributes { type = "Cloner", name = "CloneSubMeshNode", helpMessage = "Copy Mesh", inputPorts = new List<PortType>(){PortType.Mesh}, outputPorts = new List<PortType>(){PortType.Mesh}, Calculate = CloneSubMeshCalc} },
                 };
             }
             return nodeTypeInformation_;
@@ -380,6 +387,93 @@ namespace MeshNodes
                 Mesh newMesh = UnityEngine.Object.Instantiate(mesh);
                 cachedNewVars[nodeID] = newMesh;
                 return new List<object>(){newMesh};
+            }
+        }
+
+        private static List<object> CloneTextureCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
+            Texture2D texture = input[0] as Texture2D;
+            if (cachedNewVars.ContainsKey(nodeID))
+            {
+                Texture2D cachedTexture = cachedNewVars[nodeID] as Texture2D;
+                Graphics.CopyTexture(texture, cachedTexture);
+                return new List<object>(){cachedTexture};
+            } else {
+                Texture2D newTex = new Texture2D(texture.width, texture.height, texture.format, false);
+                Graphics.CopyTexture(texture, newTex);
+                cachedNewVars[nodeID] = newTex;
+                return new List<object>(){newTex};
+            }
+        }
+
+        private static List<object> CloneGameObjectCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
+            GameObject gameObject = input[0] as GameObject;
+            if (cachedNewVars.ContainsKey(nodeID))
+            {
+                GameObject cachedGameObject = cachedNewVars[nodeID] as GameObject;
+                if (cachedGameObject != null && gameObject != null)
+                {
+                    cachedGameObject.transform.position = gameObject.transform.position;
+                    cachedGameObject.transform.rotation = gameObject.transform.rotation;
+                    cachedGameObject.transform.localScale = gameObject.transform.localScale;
+
+                    foreach (Transform child in cachedGameObject.transform)
+                    {
+                        UnityEngine.Object.Destroy(child.gameObject);
+                    }
+
+                    foreach (Transform child in gameObject.transform)
+                    {
+                        UnityEngine.Object.Instantiate(child.gameObject, cachedGameObject.transform);
+                    }
+                }
+                return new List<object>() { cachedGameObject };
+            }
+            else
+            {
+                GameObject newGameObject = UnityEngine.Object.Instantiate(gameObject);
+                cachedNewVars[nodeID] = newGameObject;
+                return new List<object>() { newGameObject };
+            }
+        }
+
+        private static List<object> CloneTransformCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
+            Transform transform = input[0] as Transform;
+            if (cachedNewVars.ContainsKey(nodeID))
+            {
+                Transform cachedTransform = cachedNewVars[nodeID] as Transform;
+                if (cachedTransform != null && transform != null)
+                {
+                    cachedTransform.position = transform.position;
+                    cachedTransform.rotation = transform.rotation;
+                    cachedTransform.localScale = transform.localScale;
+                }
+                return new List<object>() { cachedTransform };
+            }
+            else
+            {
+                Transform newTransform = new GameObject("ClonedTransform").transform;
+                if (transform != null)
+                {
+                    newTransform.position = transform.position;
+                    newTransform.rotation = transform.rotation;
+                    newTransform.localScale = transform.localScale;
+                }
+                cachedNewVars[nodeID] = newTransform;
+                return new List<object>() { newTransform };
+            }
+        }
+
+        private static List<object> CloneSubMeshCalc(List<object> input, Dictionary<string, object> cachedNewVars, string nodeID){
+            // TODO
+            SubMesh subMesh = input[0] as SubMesh;
+            if (cachedNewVars.ContainsKey(nodeID))
+            {
+                SubMesh cachedSubMesh = cachedNewVars[nodeID] as SubMesh;
+                return new List<object>(){cachedSubMesh};
+            } else {
+                SubMesh newSubMesh = new SubMesh(subMesh);
+                cachedNewVars[nodeID] = newSubMesh;
+                return new List<object>(){newSubMesh};
             }
         }
 
