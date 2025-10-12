@@ -17,7 +17,7 @@ namespace MeshNodes
         private NodeObject nodeObject_;
 
         private NodeVisualElement graphVisualElement_;
-        private string selectedGuid_;
+        [SerializeField] private string selectedGuid_;
         private bool isPollUpdateRegistered = false;
 
         private NodeVisualElement GraphVisualElement

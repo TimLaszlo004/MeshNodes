@@ -28,6 +28,16 @@ namespace MeshNodes
         {
             submesh = new Dictionary<int, float>(other.submesh);
         }
+
+        public Dictionary<int, float> GetDict()
+        {
+            return submesh;
+        }
+
+        public void SetDict(Dictionary<int, float> newDict)
+        {
+            submesh = newDict;
+        }
     }
 
     [CreateAssetMenu(fileName = "New SubMeshObject", menuName = "SubMesh object")]

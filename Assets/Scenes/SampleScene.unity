@@ -428,10 +428,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 212159780}
-  - component: {fileID: 212159779}
   - component: {fileID: 212159778}
   - component: {fileID: 212159777}
-  - component: {fileID: 212159776}
   m_Layer: 0
   m_Name: GraphLogic (5)
   m_TagString: Untagged
@@ -439,20 +437,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &212159776
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 212159775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7a6cd1634333924a9753669669b245e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeRenderer: {fileID: 212159779}
-  multiplier: 0.01
 --- !u!33 &212159777
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -506,69 +490,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &212159779
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 212159775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2c1de4b5695a1d44be0cb2817594c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeObject: {fileID: 11400000, guid: fff4f669067fcb940a475832901593b8, type: 2}
-  inputVariables:
-  - type: 1
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: -2222346464153789849, guid: 8009eebbe2a617c4fa8e0084416fe214, type: 3}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 10
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 212159775}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 12
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 2800000, guid: 48473128949cb584e8914fd64be41bc0, type: 3}
-  - type: 4
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  renderType: 4
 --- !u!4 &212159780
 Transform:
   m_ObjectHideFlags: 0
@@ -593,10 +514,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 268772040}
-  - component: {fileID: 268772039}
   - component: {fileID: 268772038}
   - component: {fileID: 268772037}
-  - component: {fileID: 268772036}
   m_Layer: 0
   m_Name: GraphLogic (2)
   m_TagString: Untagged
@@ -604,20 +523,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &268772036
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 268772035}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7a6cd1634333924a9753669669b245e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeRenderer: {fileID: 268772039}
-  multiplier: 0.01
 --- !u!33 &268772037
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -671,69 +576,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &268772039
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 268772035}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2c1de4b5695a1d44be0cb2817594c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeObject: {fileID: 11400000, guid: fff4f669067fcb940a475832901593b8, type: 2}
-  inputVariables:
-  - type: 1
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: -2222346464153789849, guid: 8009eebbe2a617c4fa8e0084416fe214, type: 3}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 10
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 268772035}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 12
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 2800000, guid: 48473128949cb584e8914fd64be41bc0, type: 3}
-  - type: 4
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  renderType: 4
 --- !u!4 &268772040
 Transform:
   m_ObjectHideFlags: 0
@@ -1352,10 +1194,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 593800875}
-  - component: {fileID: 593800874}
   - component: {fileID: 593800873}
   - component: {fileID: 593800872}
-  - component: {fileID: 593800871}
   m_Layer: 0
   m_Name: GraphLogic (3)
   m_TagString: Untagged
@@ -1363,20 +1203,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &593800871
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 593800870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7a6cd1634333924a9753669669b245e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeRenderer: {fileID: 593800874}
-  multiplier: 0.01
 --- !u!33 &593800872
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1430,69 +1256,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &593800874
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 593800870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2c1de4b5695a1d44be0cb2817594c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeObject: {fileID: 11400000, guid: fff4f669067fcb940a475832901593b8, type: 2}
-  inputVariables:
-  - type: 1
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: -2222346464153789849, guid: 8009eebbe2a617c4fa8e0084416fe214, type: 3}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 10
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 593800870}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 12
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 2800000, guid: 48473128949cb584e8914fd64be41bc0, type: 3}
-  - type: 4
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  renderType: 4
 --- !u!4 &593800875
 Transform:
   m_ObjectHideFlags: 0
@@ -1596,10 +1359,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 901825112}
-  - component: {fileID: 901825111}
   - component: {fileID: 901825110}
   - component: {fileID: 901825109}
-  - component: {fileID: 901825108}
   m_Layer: 0
   m_Name: GraphLogic (6)
   m_TagString: Untagged
@@ -1607,20 +1368,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &901825108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 901825107}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7a6cd1634333924a9753669669b245e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeRenderer: {fileID: 901825111}
-  multiplier: 0.01
 --- !u!33 &901825109
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1674,69 +1421,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &901825111
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 901825107}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2c1de4b5695a1d44be0cb2817594c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeObject: {fileID: 11400000, guid: fff4f669067fcb940a475832901593b8, type: 2}
-  inputVariables:
-  - type: 1
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: -2222346464153789849, guid: 8009eebbe2a617c4fa8e0084416fe214, type: 3}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 10
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 901825107}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 12
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 2800000, guid: 48473128949cb584e8914fd64be41bc0, type: 3}
-  - type: 4
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  renderType: 4
 --- !u!4 &901825112
 Transform:
   m_ObjectHideFlags: 0
@@ -1926,10 +1610,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1079063472}
-  - component: {fileID: 1079063471}
   - component: {fileID: 1079063470}
   - component: {fileID: 1079063469}
-  - component: {fileID: 1079063468}
   m_Layer: 0
   m_Name: GraphLogic (4)
   m_TagString: Untagged
@@ -1937,20 +1619,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1079063468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1079063467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7a6cd1634333924a9753669669b245e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeRenderer: {fileID: 1079063471}
-  multiplier: 0.01
 --- !u!33 &1079063469
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -2004,69 +1672,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1079063471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1079063467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2c1de4b5695a1d44be0cb2817594c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeObject: {fileID: 11400000, guid: fff4f669067fcb940a475832901593b8, type: 2}
-  inputVariables:
-  - type: 1
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: -2222346464153789849, guid: 8009eebbe2a617c4fa8e0084416fe214, type: 3}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 10
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 1079063467}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 12
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 2800000, guid: 48473128949cb584e8914fd64be41bc0, type: 3}
-  - type: 4
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  renderType: 4
 --- !u!4 &1079063472
 Transform:
   m_ObjectHideFlags: 0
@@ -2129,45 +1734,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2c1de4b5695a1d44be0cb2817594c36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeObject: {fileID: 11400000, guid: fff4f669067fcb940a475832901593b8, type: 2}
+  nodeObject: {fileID: 11400000, guid: d71892cb3c4df9e498558804ba1ff171, type: 2}
   inputVariables:
-  - type: 1
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: -2222346464153789849, guid: 8009eebbe2a617c4fa8e0084416fe214, type: 3}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 10
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 1081646836}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 12
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 2800000, guid: 48473128949cb584e8914fd64be41bc0, type: 3}
-  - type: 4
+  - type: 14
     floatValue: 0
     intValue: 0
     boolValue: 0
@@ -2179,6 +1748,85 @@ MonoBehaviour:
     gameObjectValue: {fileID: 0}
     transformValue: {fileID: 0}
     textureValue: {fileID: 0}
+    vector3ListValue: []
+  - type: 14
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    colorValue: {r: 0, g: 0, b: 0, a: 0}
+    vector2Value: {x: 0, y: 0}
+    vector3Value: {x: 0, y: 0, z: 0}
+    vector4Value: {x: 0, y: 0, z: 0, w: 0}
+    meshValue: {fileID: 0}
+    gameObjectValue: {fileID: 0}
+    transformValue: {fileID: 0}
+    textureValue: {fileID: 0}
+    vector3ListValue: []
+  - type: 14
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    colorValue: {r: 0, g: 0, b: 0, a: 0}
+    vector2Value: {x: 0, y: 0}
+    vector3Value: {x: 0, y: 0, z: 0}
+    vector4Value: {x: 0, y: 0, z: 0, w: 0}
+    meshValue: {fileID: 0}
+    gameObjectValue: {fileID: 0}
+    transformValue: {fileID: 0}
+    textureValue: {fileID: 0}
+    vector3ListValue: []
+  - type: 14
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    colorValue: {r: 0, g: 0, b: 0, a: 0}
+    vector2Value: {x: 0, y: 0}
+    vector3Value: {x: 0, y: 0, z: 0}
+    vector4Value: {x: 0, y: 0, z: 0, w: 0}
+    meshValue: {fileID: 0}
+    gameObjectValue: {fileID: 0}
+    transformValue: {fileID: 0}
+    textureValue: {fileID: 0}
+    vector3ListValue: []
+  - type: 14
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    colorValue: {r: 0, g: 0, b: 0, a: 0}
+    vector2Value: {x: 0, y: 0}
+    vector3Value: {x: 0, y: 0, z: 0}
+    vector4Value: {x: 0, y: 0, z: 0, w: 0}
+    meshValue: {fileID: 0}
+    gameObjectValue: {fileID: 0}
+    transformValue: {fileID: 0}
+    textureValue: {fileID: 0}
+    vector3ListValue: []
+  - type: 13
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    colorValue: {r: 0, g: 0, b: 0, a: 0}
+    vector2Value: {x: 0, y: 0}
+    vector3Value: {x: 0, y: 0, z: 0}
+    vector4Value: {x: 0, y: 0, z: 0, w: 0}
+    meshValue: {fileID: 0}
+    gameObjectValue: {fileID: 0}
+    transformValue: {fileID: 0}
+    textureValue: {fileID: 0}
+    vector3ListValue: []
+  - type: 14
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    colorValue: {r: 0, g: 0, b: 0, a: 0}
+    vector2Value: {x: 0, y: 0}
+    vector3Value: {x: 0, y: 0, z: 0}
+    vector4Value: {x: 0, y: 0, z: 0, w: 0}
+    meshValue: {fileID: 0}
+    gameObjectValue: {fileID: 0}
+    transformValue: {fileID: 0}
+    textureValue: {fileID: 0}
+    vector3ListValue: []
   renderType: 4
 --- !u!23 &1081646840
 MeshRenderer:
@@ -2500,10 +2148,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1493210888}
-  - component: {fileID: 1493210887}
   - component: {fileID: 1493210886}
   - component: {fileID: 1493210885}
-  - component: {fileID: 1493210884}
   m_Layer: 0
   m_Name: GraphLogic (1)
   m_TagString: Untagged
@@ -2511,20 +2157,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1493210884
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1493210883}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7a6cd1634333924a9753669669b245e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeRenderer: {fileID: 1493210887}
-  multiplier: 0.01
 --- !u!33 &1493210885
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -2578,69 +2210,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1493210887
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1493210883}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2c1de4b5695a1d44be0cb2817594c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeObject: {fileID: 11400000, guid: fff4f669067fcb940a475832901593b8, type: 2}
-  inputVariables:
-  - type: 1
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: -2222346464153789849, guid: 8009eebbe2a617c4fa8e0084416fe214, type: 3}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 10
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 1493210883}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  - type: 12
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 2800000, guid: 48473128949cb584e8914fd64be41bc0, type: 3}
-  - type: 4
-    floatValue: 0
-    intValue: 0
-    boolValue: 0
-    colorValue: {r: 0, g: 0, b: 0, a: 0}
-    vector2Value: {x: 0, y: 0}
-    vector3Value: {x: 0, y: 0, z: 0}
-    vector4Value: {x: 0, y: 0, z: 0, w: 0}
-    meshValue: {fileID: 0}
-    gameObjectValue: {fileID: 0}
-    transformValue: {fileID: 0}
-    textureValue: {fileID: 0}
-  renderType: 4
 --- !u!4 &1493210888
 Transform:
   m_ObjectHideFlags: 0
@@ -2822,78 +2391,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1081646842}
-        m_TargetAssemblyTypeName: tester, Assembly-CSharp
-        m_MethodName: slider
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1493210884}
-        m_TargetAssemblyTypeName: tester, Assembly-CSharp
-        m_MethodName: slider
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 268772036}
-        m_TargetAssemblyTypeName: tester, Assembly-CSharp
-        m_MethodName: slider
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 593800871}
-        m_TargetAssemblyTypeName: tester, Assembly-CSharp
-        m_MethodName: slider
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 212159776}
-        m_TargetAssemblyTypeName: tester, Assembly-CSharp
-        m_MethodName: slider
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1079063468}
-        m_TargetAssemblyTypeName: tester, Assembly-CSharp
-        m_MethodName: slider
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 901825108}
         m_TargetAssemblyTypeName: tester, Assembly-CSharp
         m_MethodName: slider
         m_Mode: 0

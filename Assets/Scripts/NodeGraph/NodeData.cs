@@ -18,6 +18,9 @@ namespace MeshNodes
 		[SerializeField]
 		private List<PortEntry> inputPorts_ = new List<PortEntry>();
 
+		// [SerializeField]
+		// private List<PortEntry> staticInputPorts_ = new List<PortEntry>();
+
 		public List<SerializedEdge> SerializedEdges
 		{
 			get { return serializedEdges_; }

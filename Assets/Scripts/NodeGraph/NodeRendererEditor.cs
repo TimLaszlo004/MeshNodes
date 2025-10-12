@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
+using System.Collections.Generic;
 
 namespace MeshNodes
 {
@@ -120,6 +121,28 @@ namespace MeshNodes
 
                         case PortType.Texture:
                             newValue = (Texture)EditorGUILayout.ObjectField(input.Name, nodeRenderer.inputVariables[i].GetValue() as Texture, typeof(Texture), false);
+                            break;
+
+                        case PortType.Vector3List:
+                            newValue = nodeRenderer.inputVariables[i].GetValue() as List<Vector3>;
+                            if (newValue == null)
+                            {
+                                newValue = new List<Vector3>();
+                            }
+                            EditorGUILayout.LabelField(input.Name);
+                            int listSize = EditorGUILayout.IntField("\tSize", ((List<Vector3>)newValue).Count);
+                            while (((List<Vector3>)newValue).Count < listSize)
+                            {
+                                ((List<Vector3>)newValue).Add(Vector3.zero);
+                            }
+                            while (((List<Vector3>)newValue).Count > listSize)
+                            {
+                                ((List<Vector3>)newValue).RemoveAt(((List<Vector3>)newValue).Count - 1);
+                            }
+                            for (int j = 0; j < ((List<Vector3>)newValue).Count; j++)
+                            {
+                                ((List<Vector3>)newValue)[j] = EditorGUILayout.Vector3Field($"\tElement {j}", ((List<Vector3>)newValue)[j]);
+                            }
                             break;
 
                         default:

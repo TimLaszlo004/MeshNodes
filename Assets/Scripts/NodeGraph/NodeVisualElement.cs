@@ -71,7 +71,7 @@ namespace MeshNodes
                 GUILayout.FlexibleSpace();
                 if (GUILayout.Button("Show Documentation", EditorStyles.toolbarButton))
                 {
-                    Application.OpenURL("https://example.com");
+                    Application.OpenURL("https://meshnodes-book.vercel.app/");
                 }
                 GUILayout.EndHorizontal();
             });
@@ -175,8 +175,6 @@ namespace MeshNodes
 
         private GraphViewChange GraphViewChanged(GraphViewChange graphViewChange)
         {
-            Debug.Log("GraphViewChanged");
-
             if (graphViewChange.edgesToCreate != null)
             {
                 nodeObject_.RegisterCompleteObjectUndo("Graph Edge Created.");
@@ -383,10 +381,8 @@ namespace MeshNodes
 
         void SetSavedStateIndicator(){
             if (actionsSinceSave == 0) {
-                Debug.Log("Saved");
                 editorWindow_.titleContent = new GUIContent(nodeObject_.name);
             } else {
-                Debug.Log("Unsaved");
                 editorWindow_.titleContent = new GUIContent($"{nodeObject_.name}*");
             }
         }
